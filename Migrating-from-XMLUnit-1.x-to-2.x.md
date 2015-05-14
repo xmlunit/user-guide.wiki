@@ -16,8 +16,7 @@ XMLUnit 2.x has completely removed all static configuration.
 
 | XMLUnit 1.x                                | XMLUnit 2.x
 | ------------------------------------------ | ------------------------------------------
-| `XMLUnit.setIgnoreAttributeOrder()`        | Attribute order is
-always ignored.
+| `XMLUnit.setIgnoreAttributeOrder()`        | Attribute order is always ignored.
 | `XMLUnit.setIgnoreComments()`              | wrap the input in a `CommentLessSource` or use `DiffBuilder.ignoreComments()`
 | `XMLUnit.setIgnoreDiffBetweenTextAndCDATA()`| TEXT and CDATA are considered `ComparisonResult.SIMILAR` (any other behaviour would require a custom `DifferenceEvaluator`)
 | `XMLUnit.setIgnoreWhitespace()`            | wrap the input in a `WhitespaceStrippedSource` or use `DiffBuilder.ignoreWhitespace()`
@@ -194,7 +193,7 @@ boolean qualifyForComparison(Element control, Element test);
 boolean canBeCompared(Element controlElement, Element testElement);
 ```
 
-## ElementQualifier to ElementSelector migration Example:
+## `ElementQualifier` to `ElementSelector` migration Example:
 
 ![ElementSelector migration](https://github.com/brabenetz/user-guide/blob/master/img/Migration_ElementQualifier_to_ElementSelector.png "ElementQualifier to ElementSelector migration Example")
 
