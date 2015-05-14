@@ -1,4 +1,4 @@
-| [![Attention](https://github.com/brabenetz/user-guide/blob/master/icons/4_attention_red_white_128.png)](http://www.free-pictogram.com/26-09-2010/attention-free-pictogram-com.html) | XmlUnit 2.x is not released now.<br> This documentation will possible change until the final release of XmlUnit. |
+| [![Attention](https://github.com/brabenetz/user-guide/blob/master/icons/4_attention_red_white_128.png)](http://www.free-pictogram.com/26-09-2010/attention-free-pictogram-com.html) | XMLUnit 2.x has not been released, yet.<br> This documentation will possibly change until the final release of XMLUnit. |
 | ---- | ---- |
 
 
