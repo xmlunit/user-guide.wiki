@@ -4,6 +4,6 @@
 
 ## `WhitespaceNormalizedSource`
 
-## 'WhitespaceStrippedSource`
+## `WhitespaceStrippedSource`
 
 # `InputBuilder`
