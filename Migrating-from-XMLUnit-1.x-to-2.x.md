@@ -1,4 +1,4 @@
-| [![Attention](https://github.com/brabenetz/user-guide/blob/master/icons/4_attention_red_white_128.png)](http://www.free-pictogram.com/26-09-2010/attention-free-pictogram-com.html) | XMLUnit 2.x has not been released, yet.<br> This documentation may change until the final release of XMLUnit. |
+| [![Attention](icons/4_attention_red_white_128.png)](http://www.free-pictogram.com/26-09-2010/attention-free-pictogram-com.html) | XMLUnit 2.x has not been released, yet.<br> This documentation may change until the final release of XMLUnit. |
 | ---- | ---- |
 
 
@@ -165,7 +165,7 @@ evaluator to the next evaluator.  In this example the
 
 ## `DifferenceListener` to `DifferenceEvaluator` migration Example:
 
-![`DifferenceEvaluator` migration](https://github.com/brabenetz/user-guide/blob/master/img/Migration_DifferenceListener_to_DifferenceEvaluator.png "DifferenceListener to DifferenceEvaluator migration Example")
+![`DifferenceEvaluator` migration](img/Migration_DifferenceListener_to_DifferenceEvaluator.png "DifferenceListener to DifferenceEvaluator migration Example")
 
 # Migrate XMLUnit 1.x `ElementQualifier` to XMLUnit 2.x `ElementSelector`
 
@@ -195,6 +195,6 @@ boolean canBeCompared(Element controlElement, Element testElement);
 
 ## `ElementQualifier` to `ElementSelector` migration Example:
 
-![ElementSelector migration](https://github.com/brabenetz/user-guide/blob/master/img/Migration_ElementQualifier_to_ElementSelector.png "ElementQualifier to ElementSelector migration Example")
+![ElementSelector migration](img/Migration_ElementQualifier_to_ElementSelector.png "ElementQualifier to ElementSelector migration Example")
 
 
