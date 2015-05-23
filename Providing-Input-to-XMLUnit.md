@@ -71,7 +71,9 @@ becomes
 <element>foo</element>
 ```
 
-It is not completely predictable what happens to bigger textual content,
+If the XML content has been created in memory rather than been
+deserialized from an external source it could contain adjacent Text
+nodes so that
 
 ```xml
 <element>
@@ -95,11 +97,10 @@ bar
 </element>
 ```
 
-depending on how the XML parser provides the content.  The parser is
-free to create multiple Text nodes from the element's content.  In
-order to get more control the input had to be normalized (using
-`Document.normalize()`) before wrapping it in a
-`WhitespaceStrippedSource`.
+depending on how the document has been structured.  In order to get
+more control the input had to be normalized (using
+`Document.normalize()` or `XmlDocument.Normalize()`) before wrapping
+it in a `WhitespaceStrippedSource`.
 
 ## WhitespaceNormalizedSource
 
