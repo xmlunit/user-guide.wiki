@@ -1,6 +1,6 @@
 # Work in Progress
 
-[![Attention](icons/4_attention_red_white_128.png)](http://www.free-pictogram.com/26-09-2010/attention-free-pictogram-com.html)
+![Attention](icons/4_attention_red_white_128.png)
 
 This use guide is a work in progress - or rather in slow progress.
 The API for XMLUnit 2.x is still a bit in flux so things may change
