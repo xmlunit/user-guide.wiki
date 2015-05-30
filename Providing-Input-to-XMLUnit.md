@@ -101,7 +101,7 @@ depending on how the document has been structured.  In order to get
 more control the input had to be normalized (using
 `Document.normalize()` or `XmlDocument.Normalize()`) before wrapping
 it in a `WhitespaceStrippedSource` - or by using an additional
-[NormalizedSource](#NormalizedSource) wrapper.
+[NormalizedSource](#normalizedsource) wrapper.
 
 ## WhitespaceNormalizedSource
 
