@@ -100,7 +100,8 @@ bar
 depending on how the document has been structured.  In order to get
 more control the input had to be normalized (using
 `Document.normalize()` or `XmlDocument.Normalize()`) before wrapping
-it in a `WhitespaceStrippedSource`.
+it in a `WhitespaceStrippedSource` - or by using an additional
+[NormalizedSource](#NormalizedSource) wrapper.
 
 ## WhitespaceNormalizedSource
 
@@ -123,5 +124,22 @@ becomes
 ```xml
 <element>a b </element>
 ```
+
+## NormalizedSource
+
+`NormalizedSource` performs XML normalization on the wrapped document.
+This means adjacent text nodes are merged to single nodes and empty
+Text nodes removed (recursively).  For Java when wrapping a Document
+rather than a Node additional normalizations may be preformed - see
+[XmlNode.Normalize](https://msdn.microsoft.com/en-us/library/system.xml.xmlnode.normalize%28v=vs.110%29.aspx)
+for .NET and
+[Node#normalize](http://docs.oracle.com/javase/6/docs/api/org/w3c/dom/Node.html#normalize%28%29)
+as well as
+[Document#normalizeDocument](http://docs.oracle.com/javase/6/docs/api/org/w3c/dom/Document.html#normalizeDocument%28%29)
+for Java.
+
+When reading documents a parser usually puts the document into
+normalized form anway.  You will only need to perform XML
+normalization on DOM trees you have created programmatically.
 
 # InputBuilder
