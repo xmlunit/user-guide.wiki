@@ -1,0 +1,114 @@
+| [![Attention](icons/4_attention_red_white_128.png)](http://www.free-pictogram.com/26-09-2010/attention-free-pictogram-com.html) | XMLUnit 2.x has not been released, yet.<br> This documentation may change until the final release of XMLUnit. |
+| ---- | ---- |
+
+With the DiffBuilder you can build the difference between two XML Sources in human readable fluent style.
+
+# Basic Example
+
+This example will throw an AssertionError: "Expected attribute value 'abc' but was 'xyz'". 
+
+```java
+final String control = "<a><b attr=\"abc\"></b></a>";
+final String test = "<a><b attr=\"xyz\"></b></a>";
+
+Diff myDiff = DiffBuilder.compare(Input.fromString(control))
+              .withTest(Input.fromString(test))
+              .build();
+              
+Assert.assertTrue(myDiff.toString(), myDiff.hasDifferences());
+```
+
+# Test-Objects and Control-Objects
+
+You can compare all kind of Objects with each other which can be used as a xml source.
+
+See: [Providing Input To XMLUnit - Input.from(Object)](Providing-Input-to-XMLUnit#inputfromobject)
+
+# fluent API
+ 
+The compare Matcher can be configured via fluent API:
+
+```java
+Diff myDiff = DiffBuilder.compare(control)
+        .withTest(test)
+	    .checkForSimilar().checkForIdentical() // [1]
+	    .ignoreComments() // [2]
+	    .ignoreWhitespace() // [3]
+	    .normalizeWhitespace() // [4]
+	    .withComparisonController(ComparisonController) // [5]
+	    .withComparisonFormatter(comparisonFormatter) // [6]
+	    .withComparisonListeners(comparisonListeners) // [7]
+	    .withDifferenceEvaluator(differenceEvaluator) // [8]
+	    .withDifferenceListeners(comparisonListeners) // [9]
+	    .withNodeMatcher(nodeMatcher) // [10]
+	    .withNamespaceContext(); // [11]
+```
+
+1. **checkForSimilar() checkForIdentical()**:  
+	The Difference between identical and similar is decided by
+	the [default DifferenceEvaluator](DifferenceEvaluator#default-differenceevaluator).
+2. **ignoreComments()**:  
+	will stripping all comments from the test- and control-XML before comparing.
+3. **ignoreWhitespace()**:  
+	will removing all empty text nodes and trimming the non-empty ones from the test- and control-XML before comparing.
+4. **normalizeWhitespace()**:  
+	will removing all empty text nodes and normalizing the non-empty ones from the test- and control-XML before comparing.
+	With "normalized" in this context means all whitespace characters are replaced by space characters and
+	consecutive whitespace characters are collapsed.
+5. **withComparisonController()**:  
+	The default ComparisionController will let the DifferenceEngine evaluate all differences between test and control xml.  
+	If the evaluation should stop after the first found difference you must use the `ComparisonControllers.StopWhenDifferent` instead.  
+	See [withComparisonController()](#withcomparisoncontroller)
+6. **withComparisonFormatter()**:  
+	Use a custom Formatter for the Error Messages.  
+	See [ComparisonFormatter](ComparisonFormatter).
+7. **withComparisonListeners()**:  
+	Registers a listener that is notified of each comparison.  
+	See [ComparisonListener](ComparisonListener).
+8. **withDifferenceEvaluator()**:  
+	Provide your own custom DifferenceEvaluator implementation.  
+	See [DifferenceEvaluator](DifferenceEvaluator).
+9. **withDifferenceListeners()**:  
+	Registers a listener that is notified of each comparison with outcome other than `ComparisonResult.EQUAL`.  
+	See [ComparisonListener](ComparisonListener).
+10. **withNodeMatcher()**:  
+	Sets the strategy for selecting nodes to compare.  
+	See [NodeMatcher](NodeMatcher).
+11. **withNamespaceContext()**:  
+	Establish a namespace context that will be used in `Comparison.Detail.getXPath()`.  
+	Without a namespace context (or with an empty context) the XPath expressions will only use local names for elements and attributes.  
+	See [withNamespaceContext()](#withnamespacecontext)
+
+## `withComparisonController()`
+
+Assuming you compare two XMLs with two differences (attr1 and attr2):
+
+```java
+final String control = "<a><b attr1=\"abc\" attr2=\"def\"></b></a>";
+final String test = "<a><b attr1=\"uvw\" attr2=\"xyz\"></b></a>";
+```
+
+The default ComparisonController will let evaluate all differences:
+
+```java
+Diff myDiff = DiffBuilder.compare(control).withTest(test)
+        .build();
+
+assertThat(Linqy.count(myDiff.getDifferences()), is(2));
+```
+
+With the custom ComparsionController `ComparisonControllers.StopWhenDifferent` only the first difference will be evaluated:
+
+```java
+Diff myDiff = DiffBuilder.compare(control).withTest(test)
+        .withComparisonController(ComparisonControllers.StopWhenDifferent)
+        .build();
+
+assertThat(Linqy.count(myDiff.getDifferences()), is(1));
+```
+
+## `withNamespaceContext()`
+
+TODO Examples?
+
+ 
