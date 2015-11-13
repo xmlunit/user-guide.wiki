@@ -4,6 +4,8 @@
 
 ## Selecting Nodes to Compare With Each Other - `NodeMatcher`
 
+### `AttributeFilter` and `NodeFilter`
+
 ### `NodeTypeMatcher`
 
 ### `ElementSelector`
