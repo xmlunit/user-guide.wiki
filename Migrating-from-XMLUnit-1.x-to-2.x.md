@@ -50,11 +50,13 @@ public void testXMLCoreIdentical()throws Exception {
         "<struct><boolean>false</boolean><int>3</int></struct>";
 		
     Diff myDiffSimilar = DiffBuilder.compare(myControlXML).withTest(myTestXML)
+     .withNodeMatcher(new DefaultNodeMatcher(ElementSelectors.byName))
      .checkForSimilar()
      .build();
 	assertFalse("XML similar " + myDiffSimilar.toString(), myDiffSimilar.hasDifferences());
 	
     Diff myDiffIdentical = DiffBuilder.compare(myControlXML).withTest(myTestXML)
+     .withNodeMatcher(new DefaultNodeMatcher(ElementSelectors.byName))
      .checkForIdentical()
      .build();
 	assertFalse("XML identical " + myDiffIdentical.toString(), myDiffIdentical.hasDifferences());
@@ -74,6 +76,8 @@ public void testXMLMatchersIdentical()throws Exception {
 	assertThat(myTestXML, CompareMatcher.isIdenticalTo(myControlXML));
 }
 ```
+
+Where XMLUnit 1.x defaults to match elements by name, XMLUnit 2.x defaults to match elements in order.  The `.withNodeMatcher(new DefaultNodeMatcher(ElementSelectors.byName))` line above is needed to mimic the default behaviour of 1.x.
 
 # Old XMLUnit 1.x `DetailedDiff`
 
