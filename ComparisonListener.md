@@ -1,4 +1,4 @@
-| [![Attention](icons/4_attention_red_white_128.png)](http://www.free-pictogram.com/26-09-2010/attention-free-pictogram-com.html) | XMLUnit 2.x has not been released, yet.<br> This documentation may change until the final release of XMLUnit. |
+| [![Attention](icons/4_attention_red_white_128.png)](http://www.free-pictogram.com/26-09-2010/attention-free-pictogram-com.html) | | XMLUnit 2.x only seen alpha releases so far.<br> This documentation may change until the final release of XMLUnit. |
 | ---- | ---- |
 
 With the `ComparisonListener` you can listen to all nodes which where compared with each others:
