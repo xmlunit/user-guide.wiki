@@ -139,7 +139,53 @@ as well as
 for Java.
 
 When reading documents a parser usually puts the document into
-normalized form anway.  You will only need to perform XML
+normalized form anyway.  You will only need to perform XML
 normalization on DOM trees you have created programmatically.
 
 # InputBuilder
+
+With the Helper Class `Input` you can generate `Input.Builder` to create `Source` instances.
+
+```java
+Source source = Input.fromFile("file:/..../test.xml").build();
+```
+
+or with XSL transformations:
+
+```java
+Source source = Input.byTransforming(Input.fromFile("file:/..../test.xml"))
+		.withStylesheet(Input.fromFile("file:/..../test.xsl"))
+		.build();
+```
+
+In .NET the code Examples are very similar, see API:  
+**Java:** http://www.xmlunit.org/api/java/master/org/xmlunit/builder/Input.html  
+**.NET:** http://www.xmlunit.org/api/net/master/Org.XmlUnit.Builder/Input.html
+
+
+## Input.from(Object)
+
+A special case is the helper method `Input.from(Object)`.
+This generic method creates a Builder instance depending of the type of the given Object:
+
+| Java type                               | .NET type                          | Description
+| --------------------------------------- | ---------------------------------- | ----------------------
+| org.xmlunit.builder.Input.Builder       | Org.XmlUnit.Builder.Input.IBuilder | Builder to create a XML-Source.
+| javax.xml.transform.Source              | Org.XmlUnit.ISource                | XML-Source
+| org.w3c.dom.Document                    | System.Xml.XmlDocument             | dom Document
+| org.w3c.dom.Node                        | System.Xml.XmlNode                 | dom Node
+| -                                       | System.Xml.Linq.XDocument          | Linq Document
+| -                                       | System.Xml.Linq.XNode              | Linq Node
+| byte[]                                  | byte[]                             | byte[] which is a XML-Content.
+| String                                  | string                             | String which is a XML-Content.
+| java.io.File                            | -                                  | File which contains XML.
+| java.net.URL                            | -                                  | URL to a XML
+| java.net.URI                            | Uri                                | URI to a XML
+| java.io.InputStream                     | System.IO.Stream                   | Stream from an XML.
+| java.nio.channels.ReadableByteChannel   | System.IO.TextReader               | ReadableByteChannel or TextReader of a XML
+| A Jaxb Object                           | -         | Object which can be transformed to XML by javax.xml.bind.JAXB.marshal(...)
+
+This method simplifies the API of [`DiffBuilder`](DiffBuilder) and [`CompareMatcher`](CompareMatcher)
+which can accept nearly any Object as input to generate a valid Source.
+
+

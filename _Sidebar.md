@@ -1,5 +1,11 @@
 * [Providing Input To XMLUnit](Providing-Input-to-XMLUnit)
 * [Comparing XML](Comparing-XML)
+  * [DiffBuilder (Java)](DiffBuilder)
+  * [CompareMatcher (Java)](CompareMatcher)
+  * [ComparisionFormatter (Java)](ComparisonFormatter)
+  * [DifferenceEvaluator (Java)](DifferenceEvaluator)
+  * [NodeMatcher (Java)](NodeMatcher)
+  * [ComparisonListener (Java)](ComparisonListener)
 * [Validating XML](Validating-XML)
 * Utilities
   * [XPath Support](XPath-Support)
