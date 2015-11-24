@@ -41,7 +41,9 @@ Diff myDiff = DiffBuilder.compare(control)
 	    .withDifferenceEvaluator(differenceEvaluator) // [8]
 	    .withDifferenceListeners(comparisonListeners) // [9]
 	    .withNodeMatcher(nodeMatcher) // [10]
-	    .withNamespaceContext(); // [11]
+        .withAttributeFilter(attributeFilter) // [11]
+        .withNodeFilter(nodeFilter); // [12]
+	    .withNamespaceContext(); // [13]
 ```
 
 1. **checkForSimilar() checkForIdentical()**:  
@@ -74,7 +76,11 @@ Diff myDiff = DiffBuilder.compare(control)
 10. **withNodeMatcher()**:  
 	Sets the strategy for selecting nodes to compare.  
 	See [NodeMatcher](NodeMatcher).
-11. **withNamespaceContext()**:  
+11. **withAttributeFilter()**:
+	Optional strategy that allows certain attributes to be ignore completely.
+12. **withNodeFilter()**:
+	Optional strategy that allows certain nodes to be ignore completely.
+13. **withNamespaceContext()**:  
 	Establish a namespace context that will be used in `Comparison.Detail.getXPath()`.  
 	Without a namespace context (or with an empty context) the XPath expressions will only use local names for elements and attributes.  
 	See [withNamespaceContext()](#withnamespacecontext)
@@ -110,5 +116,3 @@ assertThat(Linqy.count(myDiff.getDifferences()), is(1));
 ## `withNamespaceContext()`
 
 TODO Examples?
-
- 

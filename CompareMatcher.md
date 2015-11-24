@@ -39,7 +39,9 @@ CompareMatcher.isSimilarTo(control)
     .withComparisonListeners(comparisonListeners) // [6]
     .withDifferenceEvaluator(differenceEvaluator) // [7]
     .withDifferenceListeners(comparisonListeners) // [8]
-    .withNodeMatcher(nodeMatcher); // [9]
+    .withNodeMatcher(nodeMatcher) // [9]
+    .withAttributeFilter(attributeFilter) // [10]
+    .withNodeFilter(nodeFilter); // [11]
 ```
 
 1. **ignoreComments()**:  
@@ -69,6 +71,10 @@ CompareMatcher.isSimilarTo(control)
 9. **withNodeMatcher()**:  
 	Sets the strategy for selecting nodes to compare.  
 	See [NodeMatcher](NodeMatcher).
+10. **withAttributeFilter()**:
+	Optional strategy that allows certain attributes to be ignore completely.
+11. **withNodeFilter()**:
+	Optional strategy that allows certain nodes to be ignore completely.
 
 ## `throwComparisonFailure()`
 
