@@ -40,7 +40,7 @@ provide Hamcrest matchers/NUnit Constraints on top of `DiffBuilder`.
 To format a `Comparison` object to a human readable string you can use
 the `DefaultComparisonFormatter`.
 
-See [ComparisonFormatter](diff/ComparisonFormatter) for more options.
+See [ComparisonFormatter](ComparisonFormatter) for more options.
 
 # (DOM)`DifferenceEngine`
 
@@ -55,13 +55,13 @@ The first decision one has to take is which parts of the documents
 need to get compared with each other and which can be ignored
 completely? This area is surprisingly complex and needs several
 different hooks to accommodate all needs.
-[Selecting Nodes](diff/SelectingNodes) describes the corresponding
+[Selecting Nodes](SelectingNodes) describes the corresponding
 interfaces in more depth.
 
 Secondly, what constitutes a difference that's really interesting? Are
 differences in XML namespace prefixes relevant or not? Is element
 order significant? It's the
-[`DifferenceEvaluator`](diff/DifferenceEvaluator)'s job to determine
+[`DifferenceEvaluator`](DifferenceEvaluator)'s job to determine
 that.
 
 Finally, should all differences get found or do we only need to know
