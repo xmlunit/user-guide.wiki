@@ -1,22 +1,30 @@
-| [![Attention](icons/4_attention_red_white_128.png)](http://www.free-pictogram.com/26-09-2010/attention-free-pictogram-com.html) | | XMLUnit 2.x only seen alpha releases so far.<br> This documentation may change until the final release of XMLUnit. |
-| ---- | ---- |
+# `DifferenceEvaluator`
 
-A `DifferenceEvaluator` can evaluate the significance of differences.
+A `DifferenceEvaluator` decides about the outcome of a comparison. A
+couple of convenience implementations have been collected in the
+`DifferenceEvaluators` class.
 
 # Default DifferenceEvaluator
 
-The `DifferenceEvaluators.Default` makes the decision if a difference is similar.  
-With the default evaluator, the following differences are handled as **similar**:
+`DifferenceEvaluators.Default` uses rules very similar to those of
+XMLUnit for Java 1.x in order to decide whether a technically
+different outcome is `ComparisonResult.DIFFERENT` or rather a not so
+critical difference that would still allow the pieces of XML to be
+considered `SIMILAR`.
+
+With the default evaluator the following differences are handled as
+similar:
 	
 * CDATA and Text nodes with the same content
 * DOCTYPE differences
-* different `xsi:noNamspaceSchemaLocation ` and `xsi:noNamspaceSchemaLocation `
-* different Namespaces Prefixes
+* different `xsi:noNamspaceSchemaLocation` and `xsi:noNamspaceSchemaLocation`
+* different XML namespaces prefixes
 * explicit/implicit status of attributes.
 * a different order of child nodes
 * XML encoding
 
-If you use your own DifferenceEvaluator implementation you can [combine it with the default DifferenceEvaluator](#combine-differenceevaluators).
+If you use your own `DifferenceEvaluator` implementation you can
+[combine it with the default DifferenceEvaluator](#combine-differenceevaluators).
 
 # Example implementations
 
@@ -26,10 +34,10 @@ They should only be a clue what a DifferenceEvaluator can do. :exclamation:
 ## Ignoring a special attribute
 
 In some cases you want ignore some special differences of an XML content.
-Typical cases are elements/attributes which are filled with random values like UUIDs or current date/time informations.
+Typical cases are elements/attributes which are filled with random values like UUIDs or current date/time information.
 
 ```java
-private final class IgnoreAttributeDifferenceEvaluator implements DifferenceEvaluator {
+class IgnoreAttributeDifferenceEvaluator implements DifferenceEvaluator {
 
     private String attributeName;
 
@@ -73,7 +81,7 @@ This example shows how to compare a special element with BigDecimal.
 Because for our fictive business case it doesn't mater if the value is "1.0" or "1.00".
 
 ```java
-private final class BigDecimalElementDifferenceEvaluator implements DifferenceEvaluator {
+class BigDecimalElementDifferenceEvaluator implements DifferenceEvaluator {
 
     private String elementName;
 
