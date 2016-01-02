@@ -74,6 +74,44 @@ Diff myDiff = DiffBuilder.compare(control).withTest(test)
 Assert.assertFalse(myDiff.toString(), myDiff.hasDifferences());
 ```
 
+for Java or for .NET:
+
+```csharp
+public class IgnoreAttributeDifferenceEvaluator {
+    private string attributeName;
+
+    public IgnoreAttributeDifferenceEvaluator(string attributeName) {
+        this.attributeName = attributeName;
+    }
+
+    public ComparisonResult Evaluate(Comparison comparison, ComparisonResult outcome) {
+        if (outcome == ComparisonResult.EQUAL) return outcome; // only evaluate differences.
+        XmlNode controlNode = comparison.ControlDetails.Target;
+        XmlAttribute attr = controlNode as XmlAttribute;
+        if (attr != null) {
+            if (attr.Name == attributeName) {
+                return ComparisonResult.SIMILAR; // will evaluate this difference as similar
+            }
+        }
+        return outcome;
+    }
+}
+```
+
+usage
+
+```csharp
+string control = "<a><b attr=\"abc\"></b></a>";
+string test = "<a><b attr=\"xyz\"></b></a>";
+
+var myDiff = DiffBuilder.Compare(control).WithTest(test)
+    .WithDifferenceEvaluator(new IgnoreAttributeDifferenceEvaluator("attr").Evaluate)
+    .CheckForSimilar()
+    .Build();
+
+Assert.IsFalse(myDiff.HasDifferences(), myDiff.ToString());
+```
+
 ## Compare an element manually
 
 In some cases you don't want compare the content of an element as String.
