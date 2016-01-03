@@ -178,7 +178,7 @@ didn't find any match it uses the second `ElementSelector` and so on.
 most often since the exact logic of matching branches with each other
 is very specific to each single use case.
 
-XMLUnit comes with a several `ElementSelector` implementations that
+XMLUnit comes with a several `ElementSelector` implementations most of which
 are available as static members of the `ElementSelectors` class.
 
 #### `ElementSelectors.Default`
@@ -356,3 +356,99 @@ content, just as required. Using
 ElementSelectors.byName)` the `byNameAndText` will return `false` for
 the first `<a>` elements, but `byName` will return `true` and so the
 "wrong" `<a>`s get compared to each other.
+
+#### conditional `ElementSelector`s
+
+`ElementSelectors.conditionalSelector` expects a `Predicate` that is
+applied to the control element when the selector is invoked and
+another `ElementSelector`. It returns `true` if and only if both the
+`Predicate` and the wrapped `ElementSelector` return true. This can
+be used together with the boolean combiners to build more complex
+`ElementSelector`s.
+
+`ElementSelectors.selectorForElementNamed` is a convenience shortcut
+for `conditionalSelector` for the pretty common case of applying a
+given `ElementSelector` only to elements of a certain name. If has two
+overloads that either only uses the element's local name (when using a
+string argument) or the local name and namespace URI (when using the
+`QName` or `XmlQualifiedName` argument).
+
+Using `ElementSelectors.conditionalBuilder` allows several
+`ElementSelector`s to be combined based on `Predicate`s. It can be
+used to set up specific selectors for special nodes and combine them
+with a default to use for all elements that didn't match any of the
+predicates.
+
+As explained above `byXPath` is only a partial solution to the problem
+of the beginning of this document. A more robust solution would be
+
+```java
+ElementSelectors.conditionalBuilder()
+    .whenElementIsNamed("tr").thenUse(ElementSelectors.byXPath("./th", ElementSelectors.byNameAndText))
+    .elseUse(ElementSelectors.byName)
+    .build();
+```
+
+The C# version would look almost the same just with capitalized member
+names.
+
+#### MultiLevelByNameAndTextSelector
+
+`MultiLevelByNameAndTextSelector` is one of two built-in
+`ElementSelector`s that is not accessible via a member of
+`ElementSelectors` but rather implemented in a class of its own - for
+.NET `MultiLevelByNameAndTextSelector.CanBeCompared` is the actual
+`ElementSelector` delegate.
+
+It extends the idea of `ElementSelectors.byNameAndText` by matching
+elements of their names match as must the names of their only child
+elements for as many levels as is configured inside of the constructor
+and in addition the text nested into the child nested as deeply as
+given as constructor argument must match. This means `new
+MultiLevelByNameAndTextSelector(1)` and
+`ElementSelectors.byNameAndText` check the same properties.
+
+This `ElementSelector` is only useful in very specific scenarios and
+has mostly been added to provide a replacement for XMLUnit for Java
+1.x's `MultiLevelElementNameAndTextQualifier`.
+
+#### ByNameAndTextRecSelector
+
+`ByNameAndTextRecSelector` - or
+`ByNameAndTextRecSelector.CanBeCompared` in the .NET case - is the
+heir of XMLUnit for Java 1.x's `RecursiveElementNameAndTextQualifier`
+which has become the infamous default answer on Stackoverflow for user
+questions about XMLUnit not matching the proper elements - even and in
+particular when it would be the wrong choice.
+
+`ByNameAndTextRecSelector` matches two elements, if their local name
+and namespace URIs (if any) and their nested text is the same and this
+condition also holds true for all nested child elements.
+
+Many times it works in complex scenarios but often only by accident -
+for example if there is no nested text at all and a `byName` element
+selector would work at all.
+
+Rather than using `ByNameAndTextRecSelector` blindly it is recommended
+to apply it only sparingly combined with more specific
+`ElementSelector`s inside a conditional construct. It would solve the
+problem of the example at the beginning of this document and probably
+is a better choice than `byXPath` as XPath expressions come at a
+higher price than the DOM tree traversal `ByNameAndTextRecSelector`
+has to perform. So for the sake of completeness
+
+```csharp
+ElementSelectors.ConditionalBuilder()
+    .WhenElementIsNamed("tr").ThenUse(ByNameAndTextRecSelector.CanBeCompared)
+    .ElseUse(ElementSelectors.ByName)
+    .Build();
+```
+
+would select the proper `<tr>`s - the Java version would be
+
+```csharp
+ElementSelectors.conditionalBuilder()
+    .whenElementIsNamed("tr").thenUse(new ByNameAndTextRecSelector())
+    .elseUse(ElementSelectors.byName)
+    .build();
+```
