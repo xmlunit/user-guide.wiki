@@ -5,7 +5,6 @@
   * [ComparisonFormatter](ComparisonFormatter)
   * [DifferenceEvaluator](DifferenceEvaluator)
   * [Selecting Nodes](SelectingNodes)
-  * [ComparisonListener (Java)](ComparisonListener)
 * [Validating XML](Validating-XML)
 * Utilities
   * [XPath Support](XPath-Support)
