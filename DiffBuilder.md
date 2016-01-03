@@ -1,9 +1,9 @@
-| [![Attention](icons/4_attention_red_white_128.png)](http://www.free-pictogram.com/26-09-2010/attention-free-pictogram-com.html) | | XMLUnit 2.x only seen alpha releases so far.<br> This documentation may change until the final release of XMLUnit. |
-| ---- | ---- |
+# DiffBuilder
 
-With the DiffBuilder you can build the difference between two XML Sources in human readable fluent style.
+With the DiffBuilder you can build the difference between two XML
+Sources in human readable fluent style.
 
-# Basic Example
+## Basic Example
 
 This example will throw an AssertionError: "Expected attribute value 'abc' but was 'xyz'". 
 
@@ -18,15 +18,32 @@ Diff myDiff = DiffBuilder.compare(Input.fromString(control))
 Assert.assertTrue(myDiff.toString(), myDiff.hasDifferences());
 ```
 
-# Test-Objects and Control-Objects
+the C# equivalent would be
 
-You can compare all kind of Objects with each other which can be used as a xml source.
+```java
+string control = "<a><b attr=\"abc\"></b></a>";
+string test = "<a><b attr=\"xyz\"></b></a>";
+
+var myDiff = DiffBuilder.Compare(Input.FromString(control))
+              .WithTest(Input.FromString(test))
+              .Build();
+              
+Assert.IsTrue(myDiff.HasDifferences(), myDiff.ToString());
+```
+
+The name `Diff` is a class and a namespace name in XMLUnit.NET which
+may force you to alias the class name in `using` statements. In the
+examples we'll always use `var` to avoid the ambiguity.
+
+## Test-Objects and Control-Objects
+
+You can compare all kind of Objects with each other which can be used as a XML source.
 
 See: [Providing Input To XMLUnit - Input.from(Object)](Providing-Input-to-XMLUnit#inputfromobject)
 
-# fluent API
+## fluent API
  
-The compare Matcher can be configured via fluent API:
+The `DiffBuilder` can be configured via fluent API:
 
 ```java
 Diff myDiff = DiffBuilder.compare(control)
@@ -58,7 +75,7 @@ Diff myDiff = DiffBuilder.compare(control)
 	With "normalized" in this context means all whitespace characters are replaced by space characters and
 	consecutive whitespace characters are collapsed.
 5. **withComparisonController()**:  
-	The default ComparisionController will let the DifferenceEngine evaluate all differences between test and control xml.  
+	The default ComparisonController will let the DifferenceEngine evaluate all differences between test and control XML.  
 	If the evaluation should stop after the first found difference you must use the `ComparisonControllers.StopWhenDifferent` instead.  
 	See [withComparisonController()](#withcomparisoncontroller)
 6. **withComparisonFormatter()**:  
@@ -85,7 +102,10 @@ Diff myDiff = DiffBuilder.compare(control)
 	Without a namespace context (or with an empty context) the XPath expressions will only use local names for elements and attributes.  
 	See [withNamespaceContext()](#withnamespacecontext)
 
-## `withComparisonController()`
+the .NET version is almost the same, only the method names are
+capitalized.
+
+### `withComparisonController()`
 
 Assuming you compare two XMLs with two differences (attr1 and attr2):
 
@@ -94,7 +114,7 @@ final String control = "<a><b attr1=\"abc\" attr2=\"def\"></b></a>";
 final String test = "<a><b attr1=\"uvw\" attr2=\"xyz\"></b></a>";
 ```
 
-The default ComparisonController will let evaluate all differences:
+The default `ComparisonController` will let evaluate all differences:
 
 ```java
 Diff myDiff = DiffBuilder.compare(control).withTest(test)
@@ -103,7 +123,10 @@ Diff myDiff = DiffBuilder.compare(control).withTest(test)
 assertThat(Linqy.count(myDiff.getDifferences()), is(2));
 ```
 
-With the custom ComparsionController `ComparisonControllers.StopWhenDifferent` only the first difference will be evaluated:
+With the custom `ComparisonController`
+`ComparisonControllers.StopWhenDifferent` comparison is cut short once
+the first difference has been encountered and only the first
+difference will be returned:
 
 ```java
 Diff myDiff = DiffBuilder.compare(control).withTest(test)

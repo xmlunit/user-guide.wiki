@@ -1,6 +1,6 @@
 * [Providing Input To XMLUnit](Providing-Input-to-XMLUnit)
 * [Comparing XML](Comparing-XML)
-  * [DiffBuilder (Java)](DiffBuilder)
+  * [DiffBuilder](DiffBuilder)
   * [CompareMatcher (Java)](CompareMatcher)
   * [ComparisonFormatter](ComparisonFormatter)
   * [DifferenceEvaluator](DifferenceEvaluator)
