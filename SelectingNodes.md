@@ -175,7 +175,7 @@ is very specific to each single use case.
 XMLUnit comes with a several `ElementSelector` implementations that
 are available as static members of the `ElementSelectors` class.
 
-#### `ElementSelectors.Default
+#### `ElementSelectors.Default`
 
 This is the `ElementSelector` used by `DefaultNodeMatcher` if no
 `ElementSelector` has been configured explicitly. It simply matches
@@ -191,9 +191,10 @@ this `ElementSelector` simply always returns `true`.
 #### `ElementSelectors.byName`
 
 Two elements are matched if their qualified name - i.e. the local name
-and the namespace URI (if any) are the same. *It doesn't care for
-namespace prefixes at all, neither does any of the other built-in
-`ElementSelector`s.*
+and the namespace URI (if any) are the same.
+
+*It doesn't care for namespace prefixes at all, neither does any of
+the other built-in `ElementSelector`s.*
 
 #### `ElementSelectors.byNameAndText`
 
