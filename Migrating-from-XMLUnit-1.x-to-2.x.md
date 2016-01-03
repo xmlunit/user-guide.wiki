@@ -1,7 +1,3 @@
-| [![Attention](icons/4_attention_red_white_128.png)](http://www.free-pictogram.com/26-09-2010/attention-free-pictogram-com.html) | XMLUnit 2.x has only seen alpha releases so far.<br> This documentation may change until the final release of XMLUnit. |
-| ---- | ---- |
-
-
 # xmlunit-legacy
 
 Part of XMLUnit for Java is a `legacy` module which contains the
