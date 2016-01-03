@@ -4,7 +4,7 @@
   * [CompareMatcher (Java)](CompareMatcher)
   * [ComparisonFormatter](ComparisonFormatter)
   * [DifferenceEvaluator](DifferenceEvaluator)
-  * [NodeMatcher (Java)](NodeMatcher)
+  * [Selecting Nodes](SelectingNodes)
   * [ComparisonListener (Java)](ComparisonListener)
 * [Validating XML](Validating-XML)
 * Utilities
