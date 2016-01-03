@@ -153,7 +153,7 @@ element names matched. `DefaultNodeMatcher` would invoke
 control, the second from the test document):
 
 First argument | Second argument | Comment
----------------------------------------------------------------------
+---------------|-----------------|-----------------------------------
 `a`            | `d`             |
 `a`            | `a`             | => matching pair found
 `b`            | `e`             | tries to keep element order, so doesn't start over again
