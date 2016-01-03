@@ -77,20 +77,26 @@ towards the root of the document tree and find the common ancestor
 that needs to make the right decision for the order of branches you
 need.
 
-## NodeFilter
+## NodeFilter and AttributeFilter
 
-`NodeFilter` isn't an interface of its own right but just a
-`Predicate<(Xml)Node>` functional interface or delegate.
+`NodeFilter` and `AttributeFilter` aren't interfaces of their own
+right but just `Predicate<(Xml)Node>` and
+`Predicate<(Xml)Attr(ibute)>` functional interfaces or delegates.
 
 When XMLUnit visits an element, it will invoke the configured
 `NodeFilter` for each of the child nodes and ignore all nodes where
-the filter returned false.
+the filter returned `false`.
 
-By default - if no `NodeFilter` has been configured at all - all child
-nodes are part of the comparison process.
+Likewise it will invoke the configured `AttributeFilter` for each
+attribute of the element and ignore those where the filter returns
+`false`.
+
+By default - if no `NodeFilter` or `AttributeFilter` have been
+configured at all - all child nodes and attributes are part of the
+comparison process.
 
 As of XMLUnit 2.0.0 there is no public built-in implementation of
-`NodeFilter`.
+`NodeFilter` or `AttributeFilter`.
 
 ## NodeMatcher
 
