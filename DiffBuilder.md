@@ -83,20 +83,22 @@ Diff myDiff = DiffBuilder.compare(control)
 	See [ComparisonFormatter](ComparisonFormatter).
 7. **withComparisonListeners()**:  
 	Registers a listener that is notified of each comparison.  
-	See [ComparisonListener](ComparisonListener).
+	See [ComparisonListener](Comparing-XML#monitoring-the-comparison-process).
 8. **withDifferenceEvaluator()**:  
 	Provide your own custom DifferenceEvaluator implementation.  
 	See [DifferenceEvaluator](DifferenceEvaluator).
 9. **withDifferenceListeners()**:  
 	Registers a listener that is notified of each comparison with outcome other than `ComparisonResult.EQUAL`.  
-	See [ComparisonListener](ComparisonListener).
+	See [ComparisonListener](Comparing-XML#monitoring-the-comparison-process).
 10. **withNodeMatcher()**:  
 	Sets the strategy for selecting nodes to compare.  
-	See [NodeMatcher](NodeMatcher).
+	See [NodeMatcher](SelectingNodes#nodematcher).
 11. **withAttributeFilter()**:
 	Optional strategy that allows certain attributes to be ignore completely.
+	See [AttributeFilter](SelectingNodes#nodefilter-and-attributefilter).
 12. **withNodeFilter()**:
 	Optional strategy that allows certain nodes to be ignore completely.
+	See [NodeFilter](SelectingNodes#nodefilter-and-attributefilter).
 13. **withNamespaceContext()**:  
 	Establish a namespace context that will be used in `Comparison.Detail.getXPath()`.  
 	Without a namespace context (or with an empty context) the XPath expressions will only use local names for elements and attributes.  

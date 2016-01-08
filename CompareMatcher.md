@@ -93,20 +93,22 @@ CompareConstraint.IsSimilarTo(control)
 	See [ComparisonFormatter](ComparisonFormatter).
 6. **withComparisonListeners()**:  
 	Registers a listener that is notified of each comparison.  
-	See [ComparisonListener](ComparisonListener).
+	See [ComparisonListener](Comparing-XML#monitoring-the-comparison-process).
 7. **withDifferenceEvaluator()**:  
 	Provide your own custom DifferenceEvaluator implementation.  
 	See [DifferenceEvaluator](DifferenceEvaluator).
 8. **withDifferenceListeners()**:  
 	Registers a listener that is notified of each comparison with outcome other than `ComparisonResult.EQUAL`.  
-	See [ComparisonListener](ComparisonListener).
+	See [ComparisonListener](Comparing-XML#monitoring-the-comparison-process).
 9. **withNodeMatcher()**:  
 	Sets the strategy for selecting nodes to compare.  
-	See [NodeMatcher](NodeMatcher).
+	See [NodeMatcher](SelectingNodes#nodematcher).
 10. **withAttributeFilter()**:
 	Optional strategy that allows certain attributes to be ignore completely.
+	See [AttributeFilter](SelectingNodes#nodefilter-and-attributefilter).
 11. **withNodeFilter()**:
 	Optional strategy that allows certain nodes to be ignore completely.
+	See [NodeFilter](SelectingNodes#nodefilter-and-attributefilter).
 
 ### `throwComparisonFailure()`
 
