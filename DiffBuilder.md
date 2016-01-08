@@ -102,7 +102,7 @@ Diff myDiff = DiffBuilder.compare(control)
 13. **withNamespaceContext()**:  
 	Establish a namespace context that will be used in `Comparison.Detail.getXPath()`.  
 	Without a namespace context (or with an empty context) the XPath expressions will only use local names for elements and attributes.  
-	See [withNamespaceContext()](#withnamespacecontext)
+	See [NamespaceContext](NamespaceContext)
 
 the .NET version is almost the same, only the method names are
 capitalized.
@@ -137,7 +137,3 @@ Diff myDiff = DiffBuilder.compare(control).withTest(test)
 
 assertThat(Linqy.count(myDiff.getDifferences()), is(1));
 ```
-
-## `withNamespaceContext()`
-
-TODO Examples?

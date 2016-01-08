@@ -1,6 +1,7 @@
 * General Concepts
   * [Providing Input To XMLUnit](Providing-Input-to-XMLUnit)
   * [Exceptions](Exceptions)
+  * [Namespace Context](NamespaceContext)
 * [Comparing XML](Comparing-XML)
   * [DiffBuilder](DiffBuilder)
   * [CompareMatcher / CompareConstraint](CompareMatcher)
