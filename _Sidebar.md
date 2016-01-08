@@ -1,4 +1,6 @@
-* [Providing Input To XMLUnit](Providing-Input-to-XMLUnit)
+* General Concepts
+  * [Providing Input To XMLUnit](Providing-Input-to-XMLUnit)
+  * [Exceptions](Exceptions)
 * [Comparing XML](Comparing-XML)
   * [DiffBuilder](DiffBuilder)
   * [CompareMatcher / CompareConstraint](CompareMatcher)
