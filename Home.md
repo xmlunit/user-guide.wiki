@@ -1,11 +1,3 @@
-# Work in Progress
-
-![Attention](https://github.com/xmlunit/user-guide/wiki/icons/4_attention_red_white_128.png)
-
-This use guide is a work in progress - or rather in slow progress.
-The API for XMLUnit 2.x is still a bit in flux so things may change
-until the first proper release of 2.0.
-
 # About XMLUnit 2.x
 
 XMLUnit is a library available for Java and .NET that helps verifying
