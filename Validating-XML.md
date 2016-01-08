@@ -88,7 +88,7 @@ this case `schemaSource` is a mandatory property and you use the
 
 ```java
 Validator v = Validator.forLanguage(Languages.W3C_XML_SCHEMA_NS_URI);
-v.setSchemaSource(new StreamSource(BOOK_XSD));
+v.setSchemaSource(new StreamSource("Book.xsd"));
 ValidationResult r = v.validateSchema();
 assertTrue(r.isValid());
 ```
