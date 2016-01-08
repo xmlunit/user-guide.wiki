@@ -3,7 +3,7 @@
 XMLUnit is a library available for Java and .NET that helps verifying
 pieces of XML contain what they are supposed to.  Its main use is
 inside of Unit Tests where you verify content created by your program
-is valid XML, contains certain information is is the same as a certain
+is valid XML, contains certain information or is the same as a certain
 reference XML document. At the same time its API strives to be general
 enough that it may be useful as a basis for XML diff tools or many
 other areas we haven't thought of.
@@ -19,7 +19,7 @@ The main parts of XMLUnit are
 * a [DifferenceEngine](Comparing-XML) that compares two pieces of XML
 * a library that allows [XPath expressions](XPath-Support) to be
   evaluated conveniently
-* a library that allows documents of XML schemas to be
+* a library that allows documents or XML schemas to be
   [validated](Validating-XML) easily - documents can be validated
   against DTDs as well
 * a [convenience layer for XSLT](XSLT-Support) transformations
@@ -37,7 +37,7 @@ APIs to use them
   library
 * a fluent builder API built on top of that, which may cut short some
   of the features in order to be more convenient to use
-* Hamcrest Matchers of NUnit Constraints on top of that that strive to
+* Hamcrest Matchers and NUnit Constraints on top of that that strive to
   simplify writing unit tests
 
 XMLUnit is split into a core library, the matchers/constraints are
