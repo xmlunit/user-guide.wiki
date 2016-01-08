@@ -1,11 +1,14 @@
-| [![Attention](icons/4_attention_red_white_128.png)](http://www.free-pictogram.com/26-09-2010/attention-free-pictogram-com.html) | | XMLUnit 2.x only seen alpha releases so far.<br> This documentation may change until the final release of XMLUnit. |
-| ---- | ---- |
+# Hamcrest CompareMatcher and NUnit CompareConstraint
 
-The Hamcrest `CompareMatcher` compares two XML sources with each others. 
+XMLUnit for Java provides a Hamcrest matcher named `CompareMatcher`
+and XMLUnit.NET has an NUnit
+Constraint<sup>[1](#nunit-constraints)</sup> named `CompareConstraint`
+that can be used to compare two XML sources with each other.
 
-# Basic Example
+## Basic Example
 
-This example will throw an AssertionError: "Expected attribute value 'abc' but was 'xyz'". 
+This example will throw an `AssertionError`: "Expected attribute value
+'abc' but was 'xyz'".
 
 ```java
 final String control = "<a><b attr=\"abc\"></b></a>";
@@ -14,20 +17,32 @@ final String test = "<a><b attr=\"xyz\"></b></a>";
 assertThat(test, CompareMatcher.isIdenticalTo(control));
 ```
 
-# Test-Objects and Control-Objects
+The corresponding NUnit test code is
 
-You can compare all kind of Objects with each other which can be used as a xml source.
+```csharp
+string control = "<a><b attr=\"abc\"></b></a>";
+string test = "<a><b attr=\"xyz\"></b></a>";
+
+Assert.That(test, CompareConstraint.IsIdenticalTo(control));
+```
+
+## Test-Objects and Control-Objects
+
+You can compare any kind of Objects with each other which can be used
+as a XML sources.
 
 See: [Providing Input To XMLUnit - Input.from(Object)](Providing-Input-to-XMLUnit#inputfromobject)
 
-# similar vs identical
+## similar vs identical
 
 The Difference between identical and similar is decided by
-the [default DifferenceEvaluator](DifferenceEvaluator#default-differenceevaluator).
+the
+[default DifferenceEvaluator](DifferenceEvaluator#default-differenceevaluator)
+unless you override it.
 
-# fluent API
+## fluent API
  
-The compare Matcher can be configured via fluent API:
+The matcher and constraint can be configured via a fluent API:
 
 ```java
 CompareMatcher.isSimilarTo(control)
@@ -44,6 +59,22 @@ CompareMatcher.isSimilarTo(control)
     .withNodeFilter(nodeFilter); // [11]
 ```
 
+and
+
+```java
+CompareConstraint.IsSimilarTo(control)
+    .IgnoreComments() // [1]
+    .IgnoreWhitespace() // [2]
+    .NormalizeWhitespace() // [3]
+    .WithComparisonFormatter(comparisonFormatter) // [5]
+    .WithComparisonListeners(comparisonListeners) // [6]
+    .WithDifferenceEvaluator(differenceEvaluator) // [7]
+    .WithDifferenceListeners(comparisonListeners) // [8]
+    .WithNodeMatcher(nodeMatcher) // [9]
+    .WithAttributeFilter(attributeFilter) // [10]
+    .WithNodeFilter(nodeFilter); // [11]
+```
+
 1. **ignoreComments()**:  
 	will stripping all comments from the test- and control-XML before comparing.
 2. **ignoreWhitespace()**:  
@@ -56,6 +87,7 @@ CompareMatcher.isSimilarTo(control)
 	This will throw a org.junit.ComparisonFailure in case of differences.
 	Eclipse, IntelliJ and NetBeans can than show you a nice Diff-View of the differences.  
 	See [throwComparisonFailure](#throwcomparisonfailure).
+    This is only available for XMLUnit for Java's `CompareMatcher`
 5. **withComparisonFormatter()**:  
 	Use a custom Formatter for the Error Messages.  
 	See [ComparisonFormatter](ComparisonFormatter).
@@ -76,16 +108,24 @@ CompareMatcher.isSimilarTo(control)
 11. **withNodeFilter()**:
 	Optional strategy that allows certain nodes to be ignore completely.
 
-## `throwComparisonFailure()`
+### `throwComparisonFailure()`
 
 Instead of Matcher returning false a `org.junit.ComparisonFailure` will be thrown. 
 
-The advantage over the standard Matcher behavior is, that the ComparisonFailure can provide the effected Control-Node and Test-Node in separate Properties.
-Eclipse, NetBeans and IntelliJ can provide a nice DIFF-View for the two values.
-ComparisonFailure is also used in `org.junit.Assert.assertEquals(Object, Object)` if both values are Strings:
+The advantage over the standard Matcher behavior is, that a
+`ComparisonFailure` can provide the effected Control-Node and
+Test-Node in separate Properties.  Eclipse, NetBeans and IntelliJ can
+provide a nice DIFF-View for the two values.  ComparisonFailure is
+also used in `org.junit.Assert.assertEquals(Object, Object)` if both
+values are Strings:
 
 ![ElementSelector migration](img/CompareMatcher.throwComparisionFailure_Compare-View.png "IDE Difference View Example")
 
-The only disadvantage is, that you can't combine the CompareMatcher with other Matchers (like `org.hamcrest.CoreMatchers.not(Object))` anymore. The following code will **NOT WORK** properly: `assertThat(test, not(isSimilarTo(control).throwComparisonFailure()))`
+The only disadvantage is, that you can't combine the CompareMatcher
+with other Matchers (like `org.hamcrest.CoreMatchers.not(Object))`
+anymore. The following code will **NOT WORK** properly:
+`assertThat(test, not(isSimilarTo(control).throwComparisonFailure()))`
 
 
+<a name="nunit-constraints">1</a>: Actually there are two of them, one
+for NUnit 2.x and one for NUnit 3.x.
