@@ -15,7 +15,7 @@ Diff myDiff = DiffBuilder.compare(Input.fromString(control))
               .withTest(Input.fromString(test))
               .build();
               
-Assert.assertTrue(myDiff.toString(), myDiff.hasDifferences());
+Assert.assertFalse(myDiff.toString(), myDiff.hasDifferences());
 ```
 
 the C# equivalent would be
@@ -28,7 +28,7 @@ var myDiff = DiffBuilder.Compare(Input.FromString(control))
               .WithTest(Input.FromString(test))
               .Build();
               
-Assert.IsTrue(myDiff.HasDifferences(), myDiff.ToString());
+Assert.IsFalse(myDiff.HasDifferences(), myDiff.ToString());
 ```
 
 The name `Diff` is a class and a namespace name in XMLUnit.NET which
