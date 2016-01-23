@@ -178,6 +178,12 @@ didn't find any match it uses the second `ElementSelector` and so on.
 most often since the exact logic of matching branches with each other
 is very specific to each single use case.
 
+Note that when you make XMLUnit visit elements in a different order than document order
+XMLUnit will report differences of type `CHILD_NODELIST_SEQUENCE` which in turn
+results in a `SIMILAR` outcome by `DifferenceEvaluators.Default`. If you want to suppress
+this difference completely you'll have to provide a custom [`DifferenceEvaluator`](DifferenceEvaluator)
+as well.
+
 XMLUnit comes with a several `ElementSelector` implementations most of which
 are available as static members of the `ElementSelectors` class.
 
