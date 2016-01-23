@@ -21,7 +21,7 @@ third party libraries.
 
 In the Java case there are actually two implementations of
 `Validator`. For DTDs the `ParsingValidator` which delegates schema
-validation to the XML parser - `JAXPValidator` which sits on to of the
+validation to the XML parser is used - `JAXPValidator` which sits on top of the
 `javax.xml.validation` package is used for all other languages.
 
 The remainder of this section will loosely use the term "schema" for
@@ -82,7 +82,7 @@ schema document(s) specified as `schemaSource` as a side effect.
 
 When you are defining a schema yourself, you may want to verify the
 schema document itself is valid - after all the schema document is an
-XML document itself (at least in the case of W3C's XML Schema). In
+XML document as well (at least in the case of W3C's XML Schema). In
 this case `schemaSource` is a mandatory property and you use the
 `validateSchema` method.
 
