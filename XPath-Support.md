@@ -5,7 +5,7 @@ package/namespace provides two pairs of methods that apply an XPath
 expression to a piece of XML and return the result as a string or
 collection of DOM nodes.
 
-The first pair expects the "piece of XML" to be provides as
+The first pair expects the "piece of XML" to be provided as
 `(I)Source` like
 [most other code in XMLUnit](Providing-Input-to-XMLUnit) as well, the
 second pair directly works on DOM nodes. Initially only the
