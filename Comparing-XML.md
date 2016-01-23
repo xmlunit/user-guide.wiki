@@ -13,7 +13,7 @@ child nodes" the DOM nodes would be element nodes and the values would
 be the `QName`/`XmlQualifiedName` of the element or a number
 respectively.
 
-A `Comparison` only know what is getting compared, it doesn't judge
+A `Comparison` only knows what is getting compared, it doesn't judge
 whether the values are equal or different. This is for the
 `DifferenceEngine` or rather the `DifferenceEvaluator` to decide.
 
