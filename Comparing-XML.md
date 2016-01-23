@@ -88,9 +88,5 @@ differences (`DifferenceListener`). There are three different
 `add*Listener` methods in Java and three different events to subscribe
 to in .NET.
 
-## Obtaining the result of a Comparison
-
-For the `DifferenceEngine` you must attach a
-[ComparisonListener](ComparisonListener) as `DifferenceListener` in
-order to collect differences yourself.
-
+Subscribing a `ComparisonListener` is the only way to obtain the result
+of a comparison when using the low level API of `DifferenceEngine` directly.
