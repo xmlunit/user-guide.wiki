@@ -70,7 +70,7 @@ whether the documents are different at all? This is for
 
 ## `ComparisonController`
 
-The default ComparisonController will lets DifferenceEngine evaluate
+The default ComparisonController lets `DifferenceEngine` evaluate
 all differences between test and control XML. If the evaluation should
 stop after the first found difference you must use the
 `ComparisonControllers.StopWhenDifferent` instead.
@@ -83,7 +83,7 @@ See also
 As comparisons are performed `ComparisonListener` event listeners will
 get notified of any kind of comparison (`ComparisonListener`), only
 those comparisons that resulted in an `EQUAL` outcome
-(`MatchListener`) or only those comparisons that resulted in
+(`MatchListener`) or only those comparisons that resulted in real
 differences (`DifferenceListener`). There are three different
 `add*Listener` methods in Java and three different events to subscribe
 to in .NET.
