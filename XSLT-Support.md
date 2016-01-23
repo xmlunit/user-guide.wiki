@@ -14,7 +14,6 @@ Something like
 Source control = ...
 Source test = Input.byTransforming(someInputDocument)
     .withStylesheet(sourceOfStylesheet).build();
-final String test = "<a><b attr=\"xyz\"></b></a>";
 
 assertThat(test, CompareMatcher.isIdenticalTo(control));
 ```
@@ -32,7 +31,7 @@ Assert.That(test, CompareConstraint.IsIdenticalTo(control));
 can be used to easily assert that applying a certain stylesheet to a
 given source document yields an expected result.
 
-The `Transformation` call expects a stylesheet and source and provides
+The `Transformation` class expects a stylesheet and source and provides
 methods to transform to a TraX `Result` or .NET `Stream` with
 convenience methods for transforming to a string or DOM document. It
 also provides access to some features of the underlying
@@ -41,7 +40,7 @@ implementation.
 ## Transformation Builder
 
 `Transform` in the builder package/namespace provides a fluent API on
-to of the `Transformation` class. A transformation of a file to a
+top of the `Transformation` class. A transformation of a file to a
 different file could be written as
 
 ```java
