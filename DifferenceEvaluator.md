@@ -17,7 +17,7 @@ similar:
 	
 * CDATA and Text nodes with the same content
 * DOCTYPE differences
-* different `xsi:noNamspaceSchemaLocation` and `xsi:noNamspaceSchemaLocation`
+* different `xsi:schemaLocation` and `xsi:noNamspaceSchemaLocation`
 * different XML namespaces prefixes
 * explicit/implicit status of attributes.
 * a different order of child nodes
