@@ -66,3 +66,86 @@ in Java. For .NET it would be
 Assert.AreEqual("Don't blame it on the...",
                 new XPathEngine().Evaluate("//title", source));
 ```
+
+
+## HasXPathMatcher
+
+XMLUnit for Java provides a Hamcrest macher named `HasXPathMatcher` that 
+can be used to verify if a XPath expression corresponds to at least one
+element in the provided XML input.
+
+The Java Hamcrest matcher can be used in the following manner : 
+
+```java
+import static org.xmlunit.matchers.HasXPathMatcher.hasXPath;
+import static org.hamcrest.core.IsNot.not;
+
+...
+
+final String xml = "<a><b attr=\"abc\"></b></a>";
+assertThat(xml, hasXPath("//a/b/@attr"));
+assertThat(xml, not(hasXPath("//a/b/c")));
+   
+```
+
+The Java Hamcrest Matcher has also XML NamespaceContext support provided : 
+
+```java
+import static org.xmlunit.matchers.HasXPathMatcher.hasXPath;
+
+...
+
+String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
+    "<feed xmlns=\"http://www.w3.org/2005/Atom\">" +
+    "   <title>title</title>" +
+    "   <entry>" +
+    "       <title>title1</title>" +
+    "       <id>id1</id>" +
+    "   </entry>" +
+    "</feed>";
+
+HashMap<String, String> prefix2Uri = new HashMap<String, String>();
+prefix2Uri.put("atom", "http://www.w3.org/2005/Atom");
+assertThat(xmlRootElement,
+    hasXPath("//atom:feed/atom:entry/atom:id").withNamespaceContext(prefix2Uri));
+```
+
+## EvaluateXPathMatcher
+
+XMLUnit for Java provides  a Hamcrest macher named `EvaluateXPathMatcher` that 
+can be used to verify if the evaluation of the provided XPath expression
+corresponds to the value matcher specified for the provided input XML object.
+
+The Java Hamcrest matcher can be used in the following manner : 
+
+```java
+import static org.xmlunit.matchers.EvaluateXPathMatcher.hasXPath;
+import static org.hamcrest.CoreMatchers.equalTo;
+
+...
+  
+final String xml = "<a><b attr=\"abc\"></b></a>";  
+assertThat(xml, hasXPath("//a/b/@attr", equalTo("abc")));
+assertThat(xml, hasXPath("count(//a/b/c)", equalTo("0")));
+```
+
+The Java Hamcrest matcher has also support for XML NamespaceContext provided : 
+
+```java
+import static org.xmlunit.matchers.EvaluateXPathMatcher.hasXPath;
+
+String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
+    "<feed xmlns=\"http://www.w3.org/2005/Atom\">" +
+    "   <title>title</title>" +
+    "   <entry>" +
+    "       <title>title1</title>" +
+    "       <id>id1</id>" +
+    "   </entry>" +
+    "</feed>";
+
+HashMap<String, String> prefix2Uri = new HashMap<String, String>();
+prefix2Uri.put("atom", "http://www.w3.org/2005/Atom");
+assertThat(xmlRootElement,
+    hasXPath("//atom:feed/atom:entry/atom:id/text()", equalTo("id1"))
+    .withNamespaceContext(prefix2Uri));
+``` 
