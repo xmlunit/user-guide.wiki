@@ -6,6 +6,13 @@ XMLUnit 2.x engine.  Using `xmlunit-legacy` is the fastest way to
 migrate but it is deprecated and will not be extended. New features
 will only become available in `xmlunit-core` or `xmlunit-matchers`.
 
+# Changed Defaults between 1.x and 2.x
+
+* XMLUnit 2.x will never try to compare unmatched nodes with arbitrary other nodes.
+* XMLUnit 2.x will never care for the order of attributes.
+* By default element order is significant in 2.x - use a custom `ElementSelector` if you want `SIMILAR` results for a documents that differ in element order. The default of XMLUnit 1.x's `Diff` and `DetailedDiff` translates to `ElementSelectors.byName`.
+* XMLUnit 2.x detects differences inside of the document's [prolog](https://www.w3.org/TR/2008/REC-xml-20081126/#sec-prolog-dtd) - XMLUnit 1.x only cared for the doctype declaration. You can mimic this behavior by `chain`ing `DifferenceEvaluators.ignorePrologDifferencesExceptDoctype` with the `DifferenceEvaluator` you intended to use (most likely `DifferenceEvaluators.Default`.
+
 # XMLUnit 1.x static Configurations:
 
 XMLUnit 2.x has completely removed all static configuration.
@@ -13,6 +20,7 @@ XMLUnit 2.x has completely removed all static configuration.
 | XMLUnit 1.x                                | XMLUnit 2.x
 | ------------------------------------------ | ------------------------------------------
 | `XMLUnit.setIgnoreAttributeOrder()`        | Attribute order is always ignored.
+| `XMLUnit.setCompareUnmatched()`            | Unmatched nodes are never compared to other nodes.
 | `XMLUnit.setIgnoreComments()`              | wrap the input in a `CommentLessSource` or use `DiffBuilder.ignoreComments()`
 | `XMLUnit.setIgnoreDiffBetweenTextAndCDATA()`| TEXT and CDATA are considered `ComparisonResult.SIMILAR` (any other behaviour would require a custom `DifferenceEvaluator`)
 | `XMLUnit.setIgnoreWhitespace()`            | wrap the input in a `WhitespaceStrippedSource` or use `DiffBuilder.ignoreWhitespace()`
