@@ -21,10 +21,6 @@ checked exceptions will be
 In order to use namespace prefixes inside the XPath expressions you
 need to provide a [NamespaceContext](NamespaceContext).
 
-Currently there is no `Matcher` or `Constraint` that would make
-writing tests more convenient. If you'd like to help out, please
-[tell us about it](https://github.com/xmlunit/xmlunit/blob/master/HELP_WANTED.md).
-
 ## Examples:
 
 Selecting nodes:
@@ -68,9 +64,10 @@ Assert.AreEqual("Don't blame it on the...",
 ```
 
 
-## HasXPathMatcher
+## HasXPathMatcher / HasXPathConstraint
 
-XMLUnit for Java provides a Hamcrest macher named `HasXPathMatcher` that 
+XMLUnit for Java provides a Hamcrest macher named `HasXPathMatcher` and XMLUnit.NET NUnit
+(2.x and 3.x) constraints `HasXPathConstraint` that 
 can be used to verify if a XPath expression corresponds to at least one
 element in the provided XML input.
 
@@ -88,7 +85,15 @@ assertThat(xml, not(hasXPath("//a/b/c")));
    
 ```
 
-The Java Hamcrest Matcher has also XML NamespaceContext support provided : 
+The corresponding .NET code would be
+
+```csharp
+string xml = "<a><b attr=\"abc\"></b></a>";
+Assert.That(xml, HasXpathConstraint.HasXPath("//a/b/@attr"));
+Assert.That(xml, !HasXpathConstraint.HasXPath("//a/b/c"));
+```
+
+The matcher and constraints also provide XML NamespaceContext support using the `withNamespaceContext` method : 
 
 ```java
 import static org.xmlunit.matchers.HasXPathMatcher.hasXPath;
@@ -110,9 +115,10 @@ assertThat(xmlRootElement,
     hasXPath("//atom:feed/atom:entry/atom:id").withNamespaceContext(prefix2Uri));
 ```
 
-## EvaluateXPathMatcher
+## EvaluateXPathMatcher / EvaluateXPathConstraint
 
-XMLUnit for Java provides  a Hamcrest macher named `EvaluateXPathMatcher` that 
+XMLUnit for Java provides  a Hamcrest macher named `EvaluateXPathMatcher`
+and XMLUnit.NET NUnit (2.x and 3.x) constraints `EvaluateXPathConstraint` that  
 can be used to verify if the evaluation of the provided XPath expression
 corresponds to the value matcher specified for the provided input XML object.
 
@@ -129,7 +135,15 @@ assertThat(xml, hasXPath("//a/b/@attr", equalTo("abc")));
 assertThat(xml, hasXPath("count(//a/b/c)", equalTo("0")));
 ```
 
-The Java Hamcrest matcher has also support for XML NamespaceContext provided : 
+The corresponding .NET code would be
+
+```csharp
+string xml = "<a><b attr=\"abc\"></b></a>";  
+Assert.That(xml, EvaluateXPathConstraint.HasXPath("//a/b/@attr", Is.EqualTo("abc")));
+Assert.That(xml, EvaluateXPathConstraint.HasXPath("count(//a/b/c)", Is.EqualTo("0")));
+```
+
+The matcher and constraints also provide XML NamespaceContext support using the `withNamespaceContext` method : 
 
 ```java
 import static org.xmlunit.matchers.EvaluateXPathMatcher.hasXPath;
