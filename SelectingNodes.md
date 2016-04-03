@@ -178,11 +178,12 @@ didn't find any match it uses the second `ElementSelector` and so on.
 most often since the exact logic of matching branches with each other
 is very specific to each single use case.
 
-Note that when you make XMLUnit visit elements in a different order than document order
-XMLUnit will report differences of type `CHILD_NODELIST_SEQUENCE` which in turn
-results in a `SIMILAR` outcome by `DifferenceEvaluators.Default`. If you want to suppress
-this difference completely you'll have to provide a custom [`DifferenceEvaluator`](DifferenceEvaluator)
-as well.
+Note that when you make XMLUnit visit elements in a different order
+than document order XMLUnit will report differences of type
+`CHILD_NODELIST_SEQUENCE` which in turn results in a `SIMILAR` outcome
+by `DifferenceEvaluators.Default`. If you want to suppress this
+difference completely you'll have to provide a custom
+[`DifferenceEvaluator`](DifferenceEvaluator) as well.
 
 XMLUnit comes with a several `ElementSelector` implementations most of which
 are available as static members of the `ElementSelectors` class.
@@ -458,3 +459,52 @@ ElementSelectors.conditionalBuilder()
     .elseUse(ElementSelectors.byName)
     .build();
 ```
+
+#### Advice on picking the "best" ElementSelector
+
+By picking an `ElementSelector` on the one hand you make the
+comparison process do the right thing for you use-case if the
+documents are similar enough, but you also influence strongly what
+amount of information detail you get if the documents are
+different. Let's assume in your case you cannot identify elements by
+their name alone, you also need to look at some attribute values to
+find matching pairs. And generally you expect all attributes to match.
+
+Let's say you've got a control document of
+
+```xml
+<root>
+  <child id="1" attr2="foo" attr3="bar"/>
+  <child id="2" attr2="xyzzy"/>
+</root>
+```
+
+and a test document of
+
+```xml
+<root>
+  <child id="2" attr2="xyzzy"/>
+  <child id="1" attr2="foo" attr3="baz"/>
+</root>
+```
+
+The child nodes not only differ in order but also the `attr3`
+attribute has different values.
+
+If you now chose an `ElementSelector` that requires "element name and
+all attribute values must match", then XMLUnit will compare the two
+child nodes with `id` 2 and in addition create two `CHILD_LOOKUP`
+differences - one with the test node being null, one with the control
+node being null - because no matching nodes could be found.
+
+If - on the other hand - you `ElementSelector` required "element name
+and value of the `id` attribute", you'd get an `ATTR_VALUE` difference
+for the `attr3` attribute - which is more detailed and likely more
+useful.
+
+Therefore you should try to pick the least restrictive
+`ElementSelector` that describes your use case. Sometimes it is the
+best to create a conditional selector with something simple like
+`byName` as the default and only add more restrictive selectors when
+needed.
+
