@@ -78,6 +78,18 @@ verifies `Book.xml` can be validated against `Book.xsd`.
 When using `JAXPValidator` validating a document will validate the
 schema document(s) specified as `schemaSource` as a side effect.
 
+When Java's `ParsingValidator` is used for a DTD, you may need to explicitly set the systemId of
+the schema source for it to get applied. Something like
+
+```java
+Validator v = Validator.forLanguage(Languages.XML_DTD_NS_URI);
+StreamSource dtd = new StreamSource(getClass().getResourceAsStream("/My.dtd"));
+dtd.setSystemId(getClass().getResource("/My.dtd").toURI().toString());
+v.setSchemaSource(dtd);
+ValidationResult r = v.validateInstance(xmlDocument);
+assertTrue(r.isValid());
+```
+
 ## Validating Schemas
 
 When you are defining a schema yourself, you may want to verify the
