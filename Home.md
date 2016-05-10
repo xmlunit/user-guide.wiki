@@ -14,7 +14,7 @@ one we hope) but builds upon the ideas of 1.x.  The [migration
 guide](Migrating-from-XMLUnit-1.x-to-2.x) highlights some of the
 differences.
 
-The main parts of XMLUnit are
+The main parts of XMLUnit are:
 
 * a [DifferenceEngine](Comparing-XML) that compares two pieces of XML
 * a library that allows [XPath expressions](XPath-Support) to be
