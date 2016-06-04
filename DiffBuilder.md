@@ -59,8 +59,9 @@ Diff myDiff = DiffBuilder.compare(control)
 	    .withDifferenceListeners(comparisonListeners) // [9]
 	    .withNodeMatcher(nodeMatcher) // [10]
         .withAttributeFilter(attributeFilter) // [11]
-        .withNodeFilter(nodeFilter); // [12]
-	    .withNamespaceContext(); // [13]
+        .withNodeFilter(nodeFilter) // [12]
+	    .withNamespaceContext(map) // [13]
+	    .withDocumentBuilerFactory(factory); // [14]
 ```
 
 1. **checkForSimilar() checkForIdentical()**:  
@@ -103,6 +104,9 @@ Diff myDiff = DiffBuilder.compare(control)
 	Establish a namespace context that will be used in `Comparison.Detail.getXPath()`.  
 	Without a namespace context (or with an empty context) the XPath expressions will only use local names for elements and attributes.  
 	See [NamespaceContext](NamespaceContext)
+14. **withDocumentBuilderFactory()**:
+	Use the given `DocumentBuilderFactory` when creating a document from the test or control source.
+	Only available in XMLUnit for Java.
 
 the .NET version is almost the same, only the method names are
 capitalized.
