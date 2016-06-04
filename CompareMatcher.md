@@ -62,7 +62,7 @@ CompareMatcher.isSimilarTo(control)
 
 and
 
-```java
+```csharp
 CompareConstraint.IsSimilarTo(control)
     .IgnoreComments() // [1]
     .IgnoreWhitespace() // [2]
