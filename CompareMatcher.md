@@ -56,7 +56,8 @@ CompareMatcher.isSimilarTo(control)
     .withDifferenceListeners(comparisonListeners) // [8]
     .withNodeMatcher(nodeMatcher) // [9]
     .withAttributeFilter(attributeFilter) // [10]
-    .withNodeFilter(nodeFilter); // [11]
+    .withNodeFilter(nodeFilter) // [11]
+    .withDocumentBuilderFactory(dbf); // [12]
 ```
 
 and
@@ -109,6 +110,9 @@ CompareConstraint.IsSimilarTo(control)
 11. **withNodeFilter()**:
 	Optional strategy that allows certain nodes to be ignore completely.
 	See [NodeFilter](SelectingNodes#nodefilter-and-attributefilter).
+12. **withDocumentBuilderFactory()**:
+	Use the given `DocumentBuilderFactory` when creating a document from the test or control source.
+	Only available in XMLUnit for Java - since XMLUnit 2.2.0.
 
 ### `throwComparisonFailure()`
 
