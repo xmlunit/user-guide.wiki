@@ -106,7 +106,7 @@ Diff myDiff = DiffBuilder.compare(control)
 	See [NamespaceContext](NamespaceContext)
 14. **withDocumentBuilderFactory()**:
 	Use the given `DocumentBuilderFactory` when creating a document from the test or control source.
-	Only available in XMLUnit for Java.
+	Only available in XMLUnit for Java - since XMLUnit 2.2.0.
 
 the .NET version is almost the same, only the method names are
 capitalized.
