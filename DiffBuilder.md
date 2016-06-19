@@ -141,3 +141,7 @@ Diff myDiff = DiffBuilder.compare(control).withTest(test)
 
 assertThat(Linqy.count(myDiff.getDifferences()), is(1));
 ```
+
+### `withDocumentBuilderFactory()`
+
+Use this if you need special configuration of the `DocumentBuilderFactory`. A bug in XMLUnit 2.2.0 ignores this setting when you use `ignoreWhitespace` or `normalizeWhitespace` at the same time, this has been fixed in 2.2.1. `ignoreComments` uses XSLT under the covers and may reduce the effect of setting the `DocumentBuilderFactory` as the `TransformerFactory` may need to be configured as well.
