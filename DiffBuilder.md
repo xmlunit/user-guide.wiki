@@ -52,20 +52,20 @@ The `DiffBuilder` can be configured via fluent API:
 ```java
 Diff myDiff = DiffBuilder.compare(control)
         .withTest(test)
-	    .checkForSimilar().checkForIdentical() // [1]
-	    .ignoreComments() // [2]
-	    .ignoreWhitespace() // [3]
-	    .normalizeWhitespace() // [4]
-	    .withComparisonController(ComparisonController) // [5]
-	    .withComparisonFormatter(comparisonFormatter) // [6]
-	    .withComparisonListeners(comparisonListeners) // [7]
-	    .withDifferenceEvaluator(differenceEvaluator) // [8]
-	    .withDifferenceListeners(comparisonListeners) // [9]
-	    .withNodeMatcher(nodeMatcher) // [10]
-            .withAttributeFilter(attributeFilter) // [11]
-            .withNodeFilter(nodeFilter) // [12]
-	    .withNamespaceContext(map) // [13]
-	    .withDocumentBuilerFactory(factory); // [14]
+        .checkForSimilar().checkForIdentical() // [1]
+        .ignoreComments() // [2]
+        .ignoreWhitespace() // [3]
+        .normalizeWhitespace() // [4]
+        .withComparisonController(ComparisonController) // [5]
+        .withComparisonFormatter(comparisonFormatter) // [6]
+        .withComparisonListeners(comparisonListeners) // [7]
+        .withDifferenceEvaluator(differenceEvaluator) // [8]
+        .withDifferenceListeners(comparisonListeners) // [9]
+        .withNodeMatcher(nodeMatcher) // [10]
+        .withAttributeFilter(attributeFilter) // [11]
+        .withNodeFilter(nodeFilter) // [12]
+        .withNamespaceContext(map) // [13]
+        .withDocumentBuilerFactory(factory); // [14]
 ```
 
 1. **checkForSimilar() checkForIdentical()**:  
