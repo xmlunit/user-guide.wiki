@@ -3,6 +3,10 @@
 With the DiffBuilder you can build the difference between two XML
 Sources in human readable fluent style.
 
+By default the `Diff` returned by `DiffBuilder` contains `DIFFERENT`
+and `SIMILAR` `Difference`s. If you want to ignore `SIMILAR` `Difference`s
+use `checkForSimilar`.
+
 ## Basic Example
 
 This example will throw an AssertionError: "Expected attribute value 'abc' but was 'xyz'". 
@@ -58,14 +62,16 @@ Diff myDiff = DiffBuilder.compare(control)
 	    .withDifferenceEvaluator(differenceEvaluator) // [8]
 	    .withDifferenceListeners(comparisonListeners) // [9]
 	    .withNodeMatcher(nodeMatcher) // [10]
-        .withAttributeFilter(attributeFilter) // [11]
-        .withNodeFilter(nodeFilter) // [12]
+            .withAttributeFilter(attributeFilter) // [11]
+            .withNodeFilter(nodeFilter) // [12]
 	    .withNamespaceContext(map) // [13]
 	    .withDocumentBuilerFactory(factory); // [14]
 ```
 
 1. **checkForSimilar() checkForIdentical()**:  
-	The Difference between identical and similar is decided by
+	The default is `checkForIdentical` and leads to a `Diff` that contains `DIFFERENT` and `SIMILAR`
+        `Difference`s. When `checkForSimilar` is used, `SIMILAR` `Difference`s are ignored. 
+        The Difference between identical and similar is decided by
 	the [default DifferenceEvaluator](DifferenceEvaluator#default-differenceevaluator).
 2. **ignoreComments()**:  
 	will stripping all comments from the test- and control-XML before comparing.
