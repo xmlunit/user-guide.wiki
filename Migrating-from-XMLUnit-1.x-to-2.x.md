@@ -100,9 +100,9 @@ New Code
 
 ```java
 Diff myDiff = DiffBuilder.compare(myControlXML).withTest(myTestXML).build();
-Iterable<Difference> differences = myDiff.getDifferences()
-while(differences.hasNext()) {
-	System.out(differences.next().toString());
+Iterable<Difference> differences = myDiff.getDifferences();
+for (Difference difference : differences) {
+	System.out.println(difference);
 }
 ```
 
