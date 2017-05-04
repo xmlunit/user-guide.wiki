@@ -321,7 +321,7 @@ an `ElementSelector`, `or` returns true if any of the given selectors
 does, `all` returns true if all of the given selectors would do and
 `xor` returns true if one of the two given selectors returns true and
 the other one returns false. To be honest `xor` is only there for
-completeness, so far we haven't seen a usecase for it.
+completeness, so far we haven't seen any usecase for it.
 
 There is an important difference between `ElementSelectors.or` and
 passing several `ElementSelectors` to the constructor of
@@ -459,6 +459,52 @@ ElementSelectors.conditionalBuilder()
     .elseUse(ElementSelectors.byName)
     .build();
 ```
+
+#### Using more than one ElementSelector at the same time
+
+At first glance there are three ways to combine multiple `ElementSelector`s where each should only apply under certain conditions. You could use multiple `ElementSelector`s as arguments to `DefaultNodeMatcher`s constructor. You could combine the `ElementSelector`s using `or` or - in the case of conditional `ElementSelector`s you could build a single selector with `conditionalBuilder`.
+
+The difference between `or` and the multi-arg constructor has already been explained. To recap: assume I usually want to compare elements by their name and nested text and am willing to fall back to just the element name if that fails. I've got documents
+
+```xml
+<root>
+  <a>foo</a>
+  <a>bar</a>
+</root>
+```
+and 
+
+```xml
+<root>
+  <a>bar</a>
+  <a>foo</a>
+</root>
+```
+
+If I use `ElementSelectors.or(ElementSelectors.byNameAndText, ElementSelectors.byName)` and ask it for the first `a` element in either document `byNameAndText` will return `false` and `or` asks `byName` which returns `true` and so the two first `a` elements will be matched by XMLUnit.
+
+If instead I use `new DefaultNodeMatcher(ElementSelectors.byNameAndText, ElementSelectors.byName)` `byNameAndText` gets a chance to see all `a` elements first. `byName` will only be consulted for the elements that haven't been matched before. This way XMLUnit matches the first `a` of the control document to the second `a` of the test and vice versa.
+
+Another subtle difference arises with conditional selectors. Assume I want to compare all `a`s based on their nested text and any other element based on its name only. This time the docs shall be
+
+```xml
+<root>
+  <a>foo</a>
+  <a>bar</a>
+</root>
+```
+ and
+
+```xml
+<root>
+  <a>foo</a>
+  <a>baz</a>
+</root>
+```
+
+If I try `new DefaultNodeMatcher(ElementSelectors.selectorForElementNamed("a", ElementSelectors.byNameAndText), ElementSelectors.byName)` the first selector will match the first `a` elements and leave unmatched the second elements in either document. Then `byName` gets to look at them and will match the second `a`s to each other - causing a `TEXT_VALUE` difference.
+
+If I instead use `ElementSelectors.conditionalBuilder().whenElementIsNamed("a").thenUse(ElementSelectors.byNameAndText).elseUse(ElementSelectors.byName).build()` then the `byName` selector will never be applied to any `a` element (because the `whenElementIsNamed`-clause precludes it) and the result will be two `CHILD_LOOKUP` differences.
 
 #### Advice on picking the "best" ElementSelector
 
