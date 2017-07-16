@@ -68,7 +68,7 @@ This is you can't just say "match elements based on their name and
 textual content" because any two `<tr>`s have the same element name
 and the same textual content - none at all if ignoring element content
 whitespace. Therefore XMLUnit would simply match the `<tr>`s in
-document order an not select the rows the way you want them to be
+document order and not select the rows the way you want them to be
 selected.
 
 So when deciding what to prune in `NodeFilter` and in particular which
