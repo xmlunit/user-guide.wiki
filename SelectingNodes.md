@@ -15,6 +15,26 @@ irrelevant. `NodeMatcher` is responsible for telling XMLUnit which
 nodes of the two documents it compares need to be matched with each
 other.
 
+It may help to think of the process XMLUnit applies when comparing
+documents as a series of four separate steps
+
+* remove all child nodes of any given element that you are not
+  interested in. This is what `NodeFilter` does.
+* match the nodes - and in particular the XML elements - to compare
+  with each other among the children of any given element. This is
+  `NodeMatcher`'s job.
+* for each element remove all attribute you are not interested
+  in. `AttributeFilter` is responsible for this.
+* after all this, compare the nodes
+  using [`DifferenceEvaluator`](DifferenceEvaluator).
+
+If you make `NodeMatcher` too picky there won't be anything left for
+the difference engine to compare and you end up with a bunch of
+`CHILD_LOOKUP` differences which are XMLUnit's way of saying "I
+haven't found anything to compare this node to". If you make it to
+lenient, XMLUnit is going to compare nodes you didn't intend it to
+compare.
+
 In order to properly use `NodeFilter` and `NodeMatcher` it is crucial
 to understand that XMLUnit traverses the document from its root
 element to the leaves in a depth-first approach and whenever it
