@@ -299,7 +299,7 @@ Two elements are matched if their qualified name - i.e. the local name
 and the namespace URI (if any) are the same and all attributes who's
 names have been given as parameters have the same value.
 
-There are two overloads of `ElementSelectors.byNameAndAttributes`, on
+There are two overloads of `ElementSelectors.byNameAndAttributes`, one
 accepts `String`s and one `QName`s or `XmlQualifiedName`s.  The
 string-arg version only considers attributes in the null-namespace
 (i.e. those with only a local name and no associated namespace URI).
