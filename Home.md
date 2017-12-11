@@ -44,3 +44,8 @@ XMLUnit is split into a core library, the matchers/constraints are
 separate jars/assemblies.  For Java there is an additional "legacy"
 jar that provides the API of XMLUnit 1.x on top of the 2.x
 implementation.
+
+### Further help 
+  1. Use the [mailing list](https://sourceforge.net/p/xmlunit/mailman/?source=navbar) 
+  2. Then if required use the [forum](https://sourceforge.net/p/xmlunit/discussion/73274/)
+ 
