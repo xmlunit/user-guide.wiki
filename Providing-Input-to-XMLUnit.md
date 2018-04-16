@@ -189,3 +189,45 @@ This method simplifies the API of [`DiffBuilder`](DiffBuilder) and [`CompareMatc
 which can accept nearly any Object as input to generate a valid Source.
 
 
+# XXE Prevention
+
+Whenever you parse XML there is the danger of being vulnerable to [XML
+External Entity
+Processing](https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Processing) -
+XXE for short.
+
+## XMLUnit for Java
+
+When passing input to XMLUnit the input is tranformed to a DOM
+document with the help of a `DocumentBuilder` most of the time.  Prior
+to XMLUnit for Java 2.6.0 the `DocumentBuilder` used by default was
+not configured to prevent XXE as Java's defaults are
+vulnerable. Starting with XMLUnit 2.6.0 the default `DocumentBuilder`
+is configured according to [OWASP's XXE Prevention
+Cheat
+Cheet](https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Prevention_Cheat_Sheet#Java).
+
+This means if you want to protect yourself against XXE and you use a
+version of XMLUnit prior to 2.6.0 you have to explicitly set a
+`DocumentBuilderFactory` that is configured properly. Likewise if you
+rely on DTD loading or expansion of external entities you must provide
+an explicit `DocumentBuilderFactory` when using XMLUnit 2.6.0 or
+later.
+
+If you use the legacy module, XXE prevention is disabled by
+default. Starting with XMLUnit 2.6.0 the `XMLUnit` class has a new
+`setEnableXXEPrevention` method that can be used to enable it.
+
+## XMLUnit.NET
+
+When using .NET 4.5.2 or newer the default settings used by
+XMLUnit.NET have always been safe according to [OWASP's XXE Prevention
+Cheat
+Cheet](https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Prevention_Cheat_Sheet#.NET). Prior
+to XMLUnit.NET 2.6.0 there have been a few places where `XmlDocument`
+is used and did not explicitly disable the `XmlResolver` which means
+these places have been vulnerable.
+
+If you rely on `XmlDocument` loading external entities you will need
+to provide an `XmlResolver` of your own startting with XMLUnit.NET
+2.6.0.
