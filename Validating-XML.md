@@ -145,3 +145,31 @@ in order to verify `Book.xml` can be validated against `Book.xsd`.
 
 <a name="nunit-constraints">1</a>: Actually there are two of them, one
 for NUnit 2.x and one for NUnit 3.x.
+
+# XXE Prevention
+
+Whenever you parse XML there is the danger of being vulnerable to [XML
+External Entity
+Processing](https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Processing) -
+XXE for short.
+
+## XMLUnit for Java
+
+Even after the changes in
+[2.6.0](Providing-Input-to-XMLUnit#xxe-prevention) the default
+configurations of `SAXParserFactory` and `SchemaFactory` used by
+`ParsingValidator` and `JAXPValidator` respectively are not XXE
+safe. This is because it is more likely that you explicititly want to
+load external DTDs/Schemas and expand external entities when
+validating.
+
+If you are concerned about XXE you need must pass in factory instances
+to the respective validators explicititly.
+
+## XMLUnit.NET
+
+The validation process uses `XmlSchema` and `ISource` internally. When
+parsing the sources [the section about
+input](Providing-Input-to-XMLUnit#xxe-prevention) applies and so it
+should be XXE safe by default with XMLUnit 2.6.0 and has been all the
+time for .NET 4.5.2 or higher.

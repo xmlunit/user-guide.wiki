@@ -63,3 +63,29 @@ using (FileStream fs = new FileStream(SOURCE, FileMode.OpenOrCreate, FileAccess.
         .To(fs);
 }
 ```
+
+## XXE Prevention
+
+Whenever you parse XML there is the danger of being vulnerable to [XML
+External Entity
+Processing](https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Processing) -
+XXE for short.
+
+## XMLUnit for Java
+
+The default `Transformer` used internally has not been configured to
+prevent XXE as Java's default is not safe. Starting with XMLUnit for
+Java 2.6.0 the `Transformer` is configured to not load external DTDs
+or entities.
+
+This means if you want to protect yourself against XXE and you use a
+version of XMLUnit prior to 2.6.0 you have to explicitly set a
+`TransformerFactory` that is configured properly. Likewise if you rely
+on DTD loading or expansion of external entities you must provide an
+explicit `TransformerFactory` when using XMLUnit 2.6.0 or later.
+
+## XMLUnit.NET
+
+According to [OWASP's XXE Prevention Cheat
+Cheet](https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Prevention_Cheat_Sheet#.NET)
+the transformation's default settings should be safe.
