@@ -3,6 +3,7 @@
   * [Providing Input To XMLUnit](Providing-Input-to-XMLUnit)
   * [Exceptions](Exceptions)
   * [Namespace Context](NamespaceContext)
+  * [XXE Prevention](Providing-Input-to-XMLUnit#xxe-prevention)
 * [Comparing XML](Comparing-XML)
   * [DiffBuilder](DiffBuilder)
   * [CompareMatcher / CompareConstraint](CompareMatcher)
@@ -10,7 +11,9 @@
   * [DifferenceEvaluator](DifferenceEvaluator)
   * [Selecting Nodes](SelectingNodes)
 * [Validating XML](Validating-XML)
+  * [XXE Prevention](Validating-XML#xxe-prevention)
 * Utilities
   * [XPath Support](XPath-Support)
   * [XSLT Support](XSLT-Support)
+    * [XXE Prevention](XSLT-Support#xxe-prevention)
 * [Migrating from XMLUnit 1.x to 2.x](Migrating-from-XMLUnit-1.x-to-2.x)
