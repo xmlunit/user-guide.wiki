@@ -38,9 +38,10 @@ ignore comments.
 `WhitespaceStrippedSource` is a decorator of a different source that
 removes all empty text nodes and trims the remaining text nodes.
 
-The main use of this decorator is to remove all "element content
-whitespace", i.e. text content between XML elements that is just an
-artifact of "pretty printing" XML.
+If you only want to remove all "element content whitespace", i.e. text
+content between XML elements that is just an artifact of "pretty
+printing" XML then you should use
+`ElementContentWhitespaceStrippedSource` instead.
 
 ### Examples
 
@@ -141,6 +142,48 @@ for Java.
 When reading documents a parser usually puts the document into
 normalized form anyway.  You will only need to perform XML
 normalization on DOM trees you have created programmatically.
+
+## ElementContentWhitespaceStrippedSource
+
+`ElementContentWhitespaceStrippedSource` is a decorator of a different
+source that removes all text nodes solely consisting of whitespace.
+
+The main use of this decorator is to remove all "element content
+whitespace", i.e. text content between XML elements that is just an
+artifact of "pretty printing" XML.
+
+This class has been added with XMLUnit 2.6.0.
+
+### Examples
+
+Empty text nodes are removed:
+
+```xml
+<element>
+</element>
+```
+
+becomes
+
+```xml
+<element></element>
+```
+
+Text Nodes are not stripped:
+
+```xml
+<element>
+  foo
+</element>
+```
+
+remains
+
+```xml
+<element>
+  foo
+</element>
+```
 
 # InputBuilder
 

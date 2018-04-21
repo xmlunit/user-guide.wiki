@@ -57,7 +57,8 @@ CompareMatcher.isSimilarTo(control)
     .withNodeMatcher(nodeMatcher) // [9]
     .withAttributeFilter(attributeFilter) // [10]
     .withNodeFilter(nodeFilter) // [11]
-    .withDocumentBuilderFactory(dbf); // [12]
+    .withDocumentBuilderFactory(dbf) // [12]
+    .ignoreElementContentWhitespace(); // [13]
 ```
 
 and
@@ -73,13 +74,16 @@ CompareConstraint.IsSimilarTo(control)
     .WithDifferenceListeners(comparisonListeners) // [8]
     .WithNodeMatcher(nodeMatcher) // [9]
     .WithAttributeFilter(attributeFilter) // [10]
-    .WithNodeFilter(nodeFilter); // [11]
+    .WithNodeFilter(nodeFilter) // [11]
+    .IgnoreElementContentWhitespace(); // [13]
 ```
 
 1. **ignoreComments()**:  
 	will stripping all comments from the test- and control-XML before comparing.
 2. **ignoreWhitespace()**:  
 	will removing all empty text nodes and trimming the non-empty ones from the test- and control-XML before comparing.
+    If all you need is to remove text nodes solely consisting of
+    whitespace, then you want to use `ignoreElementContentWhitespace`.
 3. **normalizeWhitespace()**:  
 	will removing all empty text nodes and normalizing the non-empty ones from the test- and control-XML before comparing.
 	With "normalized" in this context means all whitespace characters are replaced by space characters and
@@ -113,6 +117,9 @@ CompareConstraint.IsSimilarTo(control)
 12. **withDocumentBuilderFactory()**:
 	Use the given `DocumentBuilderFactory` when creating a document from the test or control source.
 	Only available in XMLUnit for Java - since XMLUnit 2.2.0.
+14. **ignoreElementContentWhitespace()**:
+	will removing all text nodes solely consisting of
+    whitespace (AKA as element content whitespace) - since XMLUnit 2.6.0.
 
 ### `throwComparisonFailure()`
 
