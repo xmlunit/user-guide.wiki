@@ -65,7 +65,8 @@ Diff myDiff = DiffBuilder.compare(control)
         .withAttributeFilter(attributeFilter) // [11]
         .withNodeFilter(nodeFilter) // [12]
         .withNamespaceContext(map) // [13]
-        .withDocumentBuilerFactory(factory); // [14]
+        .withDocumentBuilerFactory(factory) // [14]
+        .ignoreElementContentWhitespace() // [15]
 ```
 
 1. **checkForSimilar() checkForIdentical()**:  
@@ -113,6 +114,8 @@ Diff myDiff = DiffBuilder.compare(control)
 14. **withDocumentBuilderFactory()**:
 	Use the given `DocumentBuilderFactory` when creating a document from the test or control source.
 	Only available in XMLUnit for Java - since XMLUnit 2.2.0.
+15. **ignoreElementContentWhitespace()**:
+        will removing all text nodes solely consisting of whitespace (AKA as element content whitespace) - since XMLUnit 2.6.0.
 
 the .NET version is almost the same, only the method names are
 capitalized.
