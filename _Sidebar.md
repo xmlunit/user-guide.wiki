@@ -7,6 +7,7 @@
 * [Comparing XML](Comparing-XML)
   * [DiffBuilder](DiffBuilder)
   * [CompareMatcher / CompareConstraint](CompareMatcher)
+  * [CompareAssert](CompareAssert)
   * [ComparisonFormatter](ComparisonFormatter)
   * [DifferenceEvaluator](DifferenceEvaluator)
   * [Selecting Nodes](SelectingNodes)
