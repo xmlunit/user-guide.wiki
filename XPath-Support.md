@@ -163,3 +163,170 @@ assertThat(xmlRootElement,
     hasXPath("//atom:feed/atom:entry/atom:id/text()", equalTo("id1"))
     .withNamespaceContext(prefix2Uri));
 ``` 
+
+## MultipleNodeAssert / SingleNodeAssert
+
+XMLUnit for Java 7+ provides an AssertJ assert classes named `MultipleNodeAssert` and `SingleNodeAssert`
+that can be used to verify if a XPath expression corresponds to at least one element in the provided XML input
+and perform assertions on those elements.
+
+Access to MultipleNodeAssert is provided by `XmlAssert.nodesByXPath(XPath)`.  
+Using `first()`, `last()`, `element()` on MultipleNodeAssert navigates to corresponding element node 
+and allow to perform assertions provided by SingleNodeAssert.
+
+```java
+import static org.xmlunit.assertj.XmlAssert.assertThat;
+
+...
+
+final String xml = "<a><b attr=\"abc\"></b></a>"; 
+assertThat(xml).nodesByXPath("//a/b/@attr") // MultipleNodeAssert type
+               .exist();
+assertThat(xml).hasXPath("//a/b/@attr");
+
+assertThat(xml).nodesByXPath("//a/b/c")     // MultipleNodeAssert type
+               .doNotExist();
+assertThat(xml).doesNotHaveXPath("//a/b/c");
+```
+
+```java
+import static org.xmlunit.assertj.XmlAssert.assertThat;
+
+final String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
+        "<feed xmlns=\"http://www.w3.org/2005/Atom\">" +
+        "   <title>title</title>" +
+        "   <entry>" +
+        "       <title>title1</title>" +
+        "       <id>id1</id>" +
+        "   </entry>" +
+        "</feed>";
+
+
+final Map<String, String> prefix2Uri = new HashMap<String, String>();
+prefix2Uri.put("atom", "http://www.w3.org/2005/Atom");
+
+assertThat(xml)
+        .withNamespaceContext(prefix2Uri)
+        .hasXPath("//atom:feed/atom:entry/atom:id");
+
+```
+
+```java 
+import static org.xmlunit.assertj.XmlAssert.assertThat;
+
+final String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
+        "<feed>" +
+        "   <title>title</title>" +
+        "   <entry attr=\"abc\" attr2=\"value\" foo=\"bar\">" +
+        "       <title>title1</title>" +
+        "   </entry>" +
+        "   <entry attr=\"xyz\" attr2=\"value\">" +
+        "       <title>title1</title>" +
+        "   </entry>" +
+        "</feed>";
+
+assertThat(xml).nodesByXPath("/feed/entry")
+               .haveAttribute("attr")
+               .haveAttribute("attr2", "value");
+
+assertThat(xml).nodesByXPath("/feed/entry")    // MultipleNodeAssert type
+               .first()                        // SingleNodeAssert type
+               .hasAttribute("foo");
+
+assertThat(xml).nodesByXPath("/feed/entry")    // MultipleNodeAssert type
+               .last()                         // SingleNodeAssert type
+               .doesNotHaveAttribute("foo");
+
+assertThat(xml).nodesByXPath("/feed/entry")    // MultipleNodeAssert type
+               .element(1)                     // SingleNodeAssert type
+               .doesNotHaveAttribute("foo");
+```
+
+## ValueAssert
+XMLUnit for Java 7+ provides an AssertJ assert class named `ValueAssert`
+that can be used to verify if the evaluation of the provided XPath expression
+meets certain conditions.
+
+Access to MultipleNodeAssert is provided by `XmlAssert.valueByXPath(XPath)`.
+
+```java
+import static org.xmlunit.assertj.XmlAssert.assertThat;
+
+final String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
+        "<fruits>" +
+        "   <fruit name=\"apple\"/>" +
+        "   <fruit name=\"orange\"/>" +
+        "   <fruit name=\"banana\"/>" +
+        "</fruits>";
+
+assertThat(xml).valueByXPath("count(//fruits/fruit)").isEqualTo("3");                             
+assertThat(xml).valueByXPath("count(//fruits/fruit)").isEqualTo(3);
+assertThat(xml).valueByXPath("count(//fruits/fruit[@name=\"orange\"])").isEqualTo(1);
+assertThat(xml).valueByXPath("count(//fruits/fruit[@name=\"apricot\"])").isEqualTo(0);
+
+assertThat(xml).valueByXPath("count(//fruits/fruit)")  // ValueAssert type
+               .asInt()           // org.assertj.core.api.AbstractIntegerAssert type
+               .isEqualTo(3)
+               .isGreaterThan(2);
+```
+
+```java
+final String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
+        "<fruits>" +
+        "   <fruit name=\"apple\" weight=\"66.6\"/>" +
+        "</fruits>";
+
+assertThat(xml).valueByXPath("//fruits/fruit/@weight")  // ValueAssert type
+               .asDouble()         // org.assertj.core.api.AbstractDoubleAssert type
+               .isEqualTo(66.6)
+               .isPositive();
+```
+
+```java
+final String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
+        "<fruits>" +
+        "   <fruit name=\"apple\" fresh=\"True\"/>" +
+        "   <fruit name=\"pear\" fresh=\"0\"/>" +
+        "</fruits>";
+
+assertThat(xml).valueByXPath("//fruits/fruit[@name=\"apple\"]/@fresh")  // ValueAssert type
+               .asBoolean()                        // org.assertj.core.api.AbstractBooleanAssert type
+               .isTrue();
+
+assertThat(xml).valueByXPath("//fruits/fruit[@name=\"pear\"]/@fresh").asBoolean().isFalse();
+```
+
+```java
+final String xml ="<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
+        "<a><b>" +
+        "<![CDATA[<c><d attr=\"xyz\"></d></c>]]>" +
+        "</b></a>";
+
+assertThat(xml).valueByXPath("//a/b/text()")        // ValueAssert type
+        .isEqualTo("<c><d attr=\"xyz\"></d></c>")
+        .asXml()                                    // XmlAssert type
+        .hasXPath("/c/d");
+```
+
+```java
+import static org.xmlunit.assertj.XmlAssert.assertThat;
+
+final String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
+        "<feed xmlns=\"http://www.w3.org/2005/Atom\">" +
+        "   <title>title</title>" +
+        "   <entry>" +
+        "       <title>title1</title>" +
+        "       <id>id1</id>" +
+        "   </entry>" +
+        "</feed>";
+
+
+final Map<String, String> prefix2Uri = new HashMap<String, String>();
+prefix2Uri.put("atom", "http://www.w3.org/2005/Atom");
+
+assertThat(xml)
+        .withNamespaceContext(prefix2Uri)
+        .hasXPath("//atom:feed/atom:entry/atom:id/text()")
+        .isEqualTo("id1");
+
+```
