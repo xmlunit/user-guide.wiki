@@ -166,7 +166,7 @@ assertThat(xmlRootElement,
 
 ## MultipleNodeAssert / SingleNodeAssert
 
-XMLUnit for Java 7+ provides an AssertJ assert classes named `MultipleNodeAssert` and `SingleNodeAssert`
+XMLUnit for Java 7+ provides AssertJ assert classes named `MultipleNodeAssert` and `SingleNodeAssert`
 that can be used to verify if a XPath expression corresponds to at least one element in the provided XML input
 and perform assertions on those elements.
 
