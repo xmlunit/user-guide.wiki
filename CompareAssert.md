@@ -2,7 +2,7 @@
 
 XMLUnit for Java 7+ provides an AssertJ assert class named `CompareAssert`.
 Access to CompareAssert is provided by `XmlAssert.and(Object)` method.
-The method allows to define _test-_ **and** _control-_XML sources
+The method allows to define _test-_ **and** _control-_ XML sources
 that can be compared with each other.
 
 You can compare any kind of Objects with each other which can be used
@@ -92,10 +92,10 @@ assertThat(test).and(control) // CompareAssert type
 12. **withNodeMatcher()**  
 	Sets the strategy for selecting nodes to compare.  
 	See [NodeMatcher](SelectingNodes#nodematcher).
-13. **withAttributeFilter()**
+13. **withAttributeFilter()**  
 	Optional strategy that allows certain attributes to be ignore completely.
 	See [AttributeFilter](SelectingNodes#nodefilter-and-attributefilter).
-14. **withNodeFilter()**
+14. **withNodeFilter()**  
 	Optional strategy that allows certain nodes to be ignore completely.
     This may interfere with `ignoreChildNodesOrder`.  
 	See [NodeFilter](SelectingNodes#nodefilter-and-attributefilter).
