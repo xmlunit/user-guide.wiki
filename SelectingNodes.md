@@ -316,8 +316,7 @@ for the given elements.
 
 Expects an XPath expression yielding elements (where the XPath context
 "." is the current control or test element) and another
-`ElementSelector` as arguments. An additional overload allows you to
-provide the namespace context for the XPath expression.
+`ElementSelector` as arguments.
 
 When comparing to elements, the XPath expression is applied to the
 test and control elements and the resulting node lists are compared to
@@ -333,6 +332,23 @@ would match the "correct" `<tr>`s to each other.  It is only a partial
 solution since it also works for `<th>` and `<td>` only by accident
 (the node lists are empty, so they match trivially) and blindly using
 `byXPath` in more complex scenarios is likely to fail.
+
+If your document have defined namespace URI you may want to provide 
+those URI to a XPath engine to get the expected results. 
+An additional overload allows you to that.
+
+**Example**
+
+```xml
+<root xmlns="http://namespace.xml">
+  <a>x</a>
+</root>
+```
+
+```java
+Map<String, String> prefix2Uri = Collections.singletonMap("pref", "http://namespace.xml");
+ElementSelectors.byXPath("./pref:a", prefix2Uri, ElementSelectors.byNameAndText)
+```
 
 #### `ElementSelectors.not`, `and`, `or` and `xor`
 
