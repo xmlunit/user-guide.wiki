@@ -338,7 +338,7 @@ solution since it also works for `<th>` and `<td>` only by accident
 
 These are combiners for other `ElementSelectors`, where `not` negates
 an `ElementSelector`, `or` returns true if any of the given selectors
-does, `all` returns true if all of the given selectors would do and
+does, `and` returns true if all of the given selectors would do and
 `xor` returns true if one of the two given selectors returns true and
 the other one returns false. To be honest `xor` is only there for
 completeness, so far we haven't seen any usecase for it.
