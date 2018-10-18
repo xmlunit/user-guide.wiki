@@ -10,7 +10,7 @@ will only become available in `xmlunit-core` or `xmlunit-matchers`.
 
 * XMLUnit 2.x will never try to compare unmatched nodes with arbitrary other nodes.
 * XMLUnit 2.x will never care for the order of attributes.
-* By default element order is significant in 2.x - use a custom `ElementSelector` if you want `SIMILAR` results for a documents that differ in element order. The default of XMLUnit 1.x's `Diff` and `DetailedDiff` translates to `ElementSelectors.byName`.
+* By default element order is significant in 2.x - use a custom `ElementSelector` if you want `SIMILAR` results for documents that differ in element order. The default of XMLUnit 1.x's `Diff` and `DetailedDiff` translates to `ElementSelectors.byName`.
 * XMLUnit 2.x detects differences inside of the document's [prolog](https://www.w3.org/TR/2008/REC-xml-20081126/#sec-prolog-dtd) - XMLUnit 1.x only cared for the doctype declaration. You can mimic this behavior by `chain`ing `DifferenceEvaluators.ignorePrologDifferencesExceptDoctype` with the `DifferenceEvaluator` you intended to use (most likely `DifferenceEvaluators.Default`.
 
 # XMLUnit 1.x static Configurations:
