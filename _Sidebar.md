@@ -17,4 +17,5 @@
   * [XPath Support](XPath-Support)
   * [XSLT Support](XSLT-Support)
     * [XXE Prevention](XSLT-Support#xxe-prevention)
+  * [Placeholders](Placeholders)
 * [Migrating from XMLUnit 1.x to 2.x](Migrating-from-XMLUnit-1.x-to-2.x)
