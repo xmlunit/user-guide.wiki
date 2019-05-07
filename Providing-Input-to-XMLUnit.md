@@ -248,7 +248,7 @@ not configured to prevent XXE as Java's defaults are
 vulnerable. Starting with XMLUnit 2.6.0 the default `DocumentBuilder`
 is configured according to [OWASP's XXE Prevention
 Cheat
-Cheet](https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Prevention_Cheat_Sheet#Java).
+Sheet](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.md).
 
 This means if you want to protect yourself against XXE and you use a
 version of XMLUnit prior to 2.6.0 you have to explicitly set a
