@@ -213,19 +213,19 @@ This generic method creates a Builder instance depending of the type of the give
 
 | Java type                               | .NET type                          | Description
 | --------------------------------------- | ---------------------------------- | ----------------------
-| org.xmlunit.builder.Input.Builder       | Org.XmlUnit.Builder.Input.IBuilder | Builder to create a XML-Source.
+| org.xmlunit.builder.Input.Builder       | Org.XmlUnit.Builder.Input.IBuilder | Builder to create an XML-Source.
 | javax.xml.transform.Source              | Org.XmlUnit.ISource                | XML-Source
 | org.w3c.dom.Document                    | System.Xml.XmlDocument             | dom Document
 | org.w3c.dom.Node                        | System.Xml.XmlNode                 | dom Node
 | -                                       | System.Xml.Linq.XDocument          | Linq Document
 | -                                       | System.Xml.Linq.XNode              | Linq Node
-| byte[]                                  | byte[]                             | byte[] which is a XML-Content.
-| String                                  | string                             | String which is a XML-Content.
+| byte[]                                  | byte[]                             | byte[] which is an XML-Content.
+| String                                  | string                             | String which is an XML-Content.
 | java.io.File                            | -                                  | File which contains XML.
-| java.net.URL                            | -                                  | URL to a XML
-| java.net.URI                            | Uri                                | URI to a XML
+| java.net.URL                            | -                                  | URL to an XML
+| java.net.URI                            | Uri                                | URI to an XML
 | java.io.InputStream                     | System.IO.Stream                   | Stream from an XML.
-| java.nio.channels.ReadableByteChannel   | System.IO.TextReader               | ReadableByteChannel or TextReader of a XML
+| java.nio.channels.ReadableByteChannel   | System.IO.TextReader               | ReadableByteChannel or TextReader of an XML
 | A Jaxb Object                           | -         | Object which can be transformed to XML by javax.xml.bind.JAXB.marshal(...)
 
 This method simplifies the API of [`DiffBuilder`](DiffBuilder) and [`CompareMatcher`](CompareMatcher)
