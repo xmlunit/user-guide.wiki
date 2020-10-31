@@ -247,7 +247,7 @@ XMLUnit for Java 7+ provides an AssertJ assert class named `ValueAssert`
 that can be used to verify if the evaluation of the provided XPath expression
 meets certain conditions.
 
-Access to MultipleNodeAssert is provided by `XmlAssert.valueByXPath(XPath)`.
+Access to `ValueAssert` is provided by `XmlAssert.valueByXPath(XPath)`.
 
 ```java
 import static org.xmlunit.assertj.XmlAssert.assertThat;
