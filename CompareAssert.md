@@ -1,9 +1,15 @@
 # AssertJ CompareAssert
 
-XMLUnit for Java 7+ provides an AssertJ assert class named `CompareAssert`.
+XMLUnit for Java provides an AssertJ assert class named `CompareAssert`.
 Access to CompareAssert is provided by `XmlAssert.and(Object)` method.
 The method allows to define _test-_ **and** _control-_ XML sources
 that can be compared with each other.
+
+There are two XMLUnit modules supporting AssertJ. `xmlunit-assertj`
+supports AssertJ 2.x and 3.x while `xmlunit-assertj3` requires at
+least AssertJ 3.18.1. The examples here assume `xmlunit-assertj`, with
+`xmlunit-assertj3` the Java package has to be changed to
+`org.xmlunit.assertj3`.
 
 You can compare any kind of Objects with each other which can be used
 as a XML sources.
@@ -18,8 +24,9 @@ are identical, similar, not identical or not similar.
 The difference between identical and similar is decided by the [default DifferenceEvaluator](DifferenceEvaluator#default-differenceevaluator)
 unless you override it.
 
-If assertion fails a `org.junit.ComparisonFailure` will be thrown.
-Throwing ComparisonFailure allows IDEs such as Eclipse, NetBeans and IntelliJ to show a nice DIFF-View for a currently comparing values.
+If the assertion fails a `org.junit.ComparisonFailure` will be thrown
+by `xmlunit-assertj` and a `org.opentest4j.AssertionFailedError` by `xmlunit-assertj3`.
+Throwing special exceptions allows IDEs such as Eclipse, NetBeans and IntelliJ to show a nice DIFF-View for a currently comparing values.
 
 ```java
 final String control = "<a><b attr=\"abc\"></b></a>";
