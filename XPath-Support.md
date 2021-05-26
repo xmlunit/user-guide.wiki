@@ -89,8 +89,8 @@ The corresponding .NET code would be
 
 ```csharp
 string xml = "<a><b attr=\"abc\"></b></a>";
-Assert.That(xml, HasXpathConstraint.HasXPath("//a/b/@attr"));
-Assert.That(xml, !HasXpathConstraint.HasXPath("//a/b/c"));
+Assert.That(xml, HasXPathConstraint.HasXPath("//a/b/@attr"));
+Assert.That(xml, !HasXPathConstraint.HasXPath("//a/b/c"));
 ```
 
 The matcher and constraints also provide XML NamespaceContext support using the `withNamespaceContext` method : 
