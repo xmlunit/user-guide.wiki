@@ -332,7 +332,7 @@ prefix2Uri.put("atom", "http://www.w3.org/2005/Atom");
 
 assertThat(xml)
         .withNamespaceContext(prefix2Uri)
-        .hasXPath("//atom:feed/atom:entry/atom:id/text()")
+        .valueByXPath("//atom:feed/atom:entry/atom:id/text()")
         .isEqualTo("id1");
 
 ```
