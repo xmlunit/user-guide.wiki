@@ -21,3 +21,4 @@
 * [Migrating from XMLUnit 1.x to 2.x](Migrating-from-XMLUnit-1.x-to-2.x)
 * Known Issues
   * [XMLUnit with Java 9 and above](XMLUnit-with-Java-9-and-above)
+  * [JAXB](JAXB)
