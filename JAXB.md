@@ -34,7 +34,7 @@ Note, Jakarta XML binding requires Java Standard Edition 8 at a minimum.
 
 Your project needs to depend on `org.xmlunit:xmlunit-jakarta-jaxb-impl` in addition to `xmlunit-core`. In addition it must depend on `jakarta.xml.bind:jakarta.xml.bind` of a 3.x version (or higher) as well as an implementation of said API - for example `org.glassfish.jaxb:jaxb-runtime` with a matching version.
 
-## Technical Details
+### Technical Details
 
 Starting with XMLUnit 2.9.0 the `JaxbBuilder` class returned by `Input.fromJaxb` has become abstract and the concrete implementation is provided by a `JaxbBuilderFactory` that is loaded using Java's `ServiceLoader` mechanism. In theory this allows other modules to provide implementations of `JaxbBuilderFactory` of their own, but such usage is not explicitly supported by XMLUnit and may stop working with future releases.
 
