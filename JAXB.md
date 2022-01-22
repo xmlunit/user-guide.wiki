@@ -37,3 +37,9 @@ Your project needs to depend on `org.xmlunit:xmlunit-jakarta-jaxb-impl` in addit
 ## Technical Details
 
 Starting with XMLUnit 2.9.0 the `JaxbBuilder` class returned by `Input.fromJaxb` has become abstract and the concrete implementation is provided by a `JaxbBuilderFactory` that is loaded using Java's `ServiceLoader` mechanism. In theory this allows other modules to provide implementations of `JaxbBuilderFactory` of their own, but such usage is not explicitly supported by XMLUnit and may stop working with future releases.
+
+## Maven Enforcer Complains about `xmlunit-core` targetting Java 7 but Having a Java 8 dependency
+
+If your project uses the Maven enforcer plugin and build with Java 9 or above it may complain about `xmlunit-core` having a dependency on a library with Java 8 as minimal class version (`jakarta.xml.bind:jakarta.xml.bind-api:2.x`) even though the project itself targets Java 7. This is true, but we believe this to be a non-issue as the dependency is not required when running XMLUnit on Java 7 at all and the API `xmlunit-core` has been compiled against is compatible with `javax.xml.bind` that is part of the Java class library (it has been removed with Java 11).
+
+If your project doesn't use JAXB at all, the easiest way to remove the warning is to exclude the JAXB dependencies for `xmlunit-core`. For more details see [xmlunit/#248](https://github.com/xmlunit/xmlunit/issues/248).
