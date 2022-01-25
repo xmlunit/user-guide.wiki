@@ -16,13 +16,7 @@ Your project must not depend on `org.xmlunit:xmlunit-jakarta-jaxb-impl` at all.
 
 All required JAXB dependencies are already provided by the Java class library.
 
-### I am using Java Standard Edition 9 or 10 and want to use `javax.xml.bind`
-
-Your project must not depend on `org.xmlunit:xmlunit-jakarta-jaxb-impl` at all.
-
-All required JAXB dependencies are already provided by the Java class library, but you may want to depend on `jakarta.xml.bind:jakarta.xml.bind` in a 2.x version (but not higher!) as well as an implementation of said API - for example `org.glassfish.jaxb:jaxb-runtime` with a matching version.
-
-### I am using Java Standard Edition > 10 and want to use `javax.xml.bind`
+### I am using Java Standard Edition > 8 and want to use `javax.xml.bind`
 
 Your project must not depend on `org.xmlunit:xmlunit-jakarta-jaxb-impl` at all.
 
