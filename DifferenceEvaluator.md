@@ -26,6 +26,10 @@ similar:
 If you use your own `DifferenceEvaluator` implementation you can
 [combine it with the default DifferenceEvaluator](#combine-differenceevaluators).
 
+>**Note**  
+> The order of child nodes is consider as `SIMILAR` provided the `NodeMatcher` selects the **correct nodes** for comparison. As the `DefaultDifferenceEvaluator` uses `ElementSelectors.Default` for selecting the nodes.
+
+
 # Example implementations
 
 :exclamation: This Example implementations are strongly simplified without exception handling or not-null checks.
