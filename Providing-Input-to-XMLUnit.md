@@ -109,6 +109,9 @@ it in a `WhitespaceStrippedSource` - or by using an additional
 
 ## WhitespaceNormalizedSource
 
+When using XMLUnit.NET of version 2.10.0 or later, you may want to use
+`XmlWhitespaceNormalizedSource` instead - see [below](#whitespace-in-xml-and-unicode).
+
 `WhitespaceNormalizedSource` is a decorator of a different source that
 replaces all whitespace characters found in Text nodes with Space
 characters and collapses consecutive whitespace characters into a
@@ -147,6 +150,9 @@ normalized form anyway.  You will only need to perform XML
 normalization on DOM trees you have created programmatically.
 
 ## ElementContentWhitespaceStrippedSource
+
+When using XMLUnit.NET of version 2.10.0 or later, you may want to use
+`XmlElementContentWhitespaceStrippedSource` instead - see [below](#whitespace-in-xml-and-unicode).
 
 `ElementContentWhitespaceStrippedSource` is a decorator of a different
 source that removes all text nodes solely consisting of whitespace.
