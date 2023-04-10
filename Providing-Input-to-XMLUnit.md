@@ -35,6 +35,9 @@ ignore comments.
 
 ## WhitespaceStrippedSource
 
+When using XMLUnit.NET of version 2.10.0 or later, you may want to use
+`XmlWhitespaceStrippedSource` instead - see [below](#whitespace-in-xml-and-unicode).
+
 `WhitespaceStrippedSource` is a decorator of a different source that
 removes all empty text nodes and trims the remaining text nodes.
 
@@ -281,16 +284,16 @@ The XML specification has a [very limited set of characters it considers whitesp
 while Unicode knows a lot more whitespace characters.
 
 Some of the sources provided by XMLUnit are used to ignore whitespace differences - they use the `trim/Trim` methods of the
-`string` class respectively. For Java `trim`'s idea of whitespace is compatible with the XML definition (it also removes some control characters which would be illegal inside an XML document). For .NET things are different, though, `Trim` uses Unicode's definition of
+`String` class respectively. For Java `trim`'s idea of whitespace is compatible with the XML definition (it also removes some control characters which would be illegal inside an XML document). For .NET things are different, though, `Trim` uses Unicode's definition of
 whitespace and thus may hide differences in non-XML whitespace.
 
 Starting with XMLUnit.NET 2.10.0 new sources `XmlWhitespaceStrippedSource`, `XmlWhitespaceNormalizedSource`,
 and `XmlElementContentWhitespaceStrippedSource` have been added that only act on whitespace by XML's definition.
 
-This means Java's `WhitespaceStrippedSource` acts more like .NET's `XmlWhitespaceStrippedSource` than `WhitespaceStrippedSource`
-- and the same is true for the other sources. "Fixing" the original .NET sources would have broken too many existing
+This means Java's `WhitespaceStrippedSource` acts more like .NET's `XmlWhitespaceStrippedSource` than `WhitespaceStrippedSource` -
+and the same is true for the other sources. "Fixing" the original .NET sources would have broken too many existing
 tests, so new types have been added.
 
-Java 11 introduces a new `strip` method to the `String` class that acts like .NET's `Trim` and could be used to implemen `Source`
+Java 11 introduces a new `strip` method to the `String` class that acts like .NET's `Trim` and could be used to implement `Source`
 types that act like .NET's `WhitespaceStrippedSource`, `WhitespaceNormalizedSource`, and `ElementContentWhitespaceStrippedSource`
 respectively.
