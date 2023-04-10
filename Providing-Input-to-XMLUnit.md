@@ -104,19 +104,6 @@ more control the input had to be normalized (using
 it in a `WhitespaceStrippedSource` - or by using an additional
 [NormalizedSource](#normalizedsource) wrapper.
 
-## XmlWhitespaceStrippedSource
-
-`WhitespaceStrippedSource` uses `String.trim/Trim` to "trim" text nodes.
-For .NET this "trims" all characters considered whitespace by the `Char`
-class, which is not the same definition XML uses. For XML only linebreaks,
-tabs and space are whitespace. If you rely on XML's definition of whitespace
-`WhitespaceStrippedSource` may remove more than you want, therefore XMLUnit.NET
-2.10.0 introduced a new type `XmlWhitespaceStrippedSource` that behaves like
-`WhitespaceStrippedSource` but uses XML's interpreation of whitespace.
-
-For Java the `trim` method only removes characters that are also considered
-whitespace by XML so there is no need for an `XmlWhitespaceStrippedSource`.
-
 ## WhitespaceNormalizedSource
 
 `WhitespaceNormalizedSource` is a decorator of a different source that
@@ -287,3 +274,23 @@ these places have been vulnerable.
 If you rely on `XmlDocument` loading external entities you will need
 to provide an `XmlResolver` of your own startting with XMLUnit.NET
 2.6.0.
+
+# Whitespace in XML and Unicode
+
+The XML specification has a [very limited set of characters it considers whitespace](https://www.w3.org/TR/xml11/#NT-S)
+while Unicode knows a lot more whitespace characters.
+
+Some of the sources provided by XMLUnit are used to ignore whitespace differences - they use the `trim/Trim` methods of the
+`string` class respectively. For Java `trim`'s idea of whitespace is compatible with the XML definition (it also removes some control characters which would be illegal inside an XML document). For .NET things are different, though, `Trim` uses Unicode's definition of
+whitespace and thus may hide differences in non-XML whitespace.
+
+Starting with XMLUnit.NET 2.10.0 new sources `XmlWhitespaceStrippedSource`, `XmlWhitespaceNormalizedSource`,
+and `XmlElementContentWhitespaceStrippedSource` have been added that only act on whitespace by XML's definition.
+
+This means Java's `WhitespaceStrippedSource` acts more like .NET's `XmlWhitespaceStrippedSource` than `WhitespaceStrippedSource`
+- and the same is true for the other sources. "Fixing" the original .NET sources would have broken too many existing
+tests, so new types have been added.
+
+Java 11 introduces a new `strip` method to the `String` class that acts like .NET's `Trim` and could be used to implemen `Source`
+types that act like .NET's `WhitespaceStrippedSource`, `WhitespaceNormalizedSource`, and `ElementContentWhitespaceStrippedSource`
+respectively.
