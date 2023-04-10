@@ -236,7 +236,7 @@ This generic method creates a Builder instance depending of the type of the give
 | String                                  | string                             | String which is an XML-Content.
 | java.io.File                            | -                                  | File which contains XML.
 | java.net.URL                            | -                                  | URL to an XML
-| java.net.URI                            | Uri                                | URI to an XML
+| java.net.URI                            | System.Uri                         | URI to an XML
 | java.io.InputStream                     | System.IO.Stream                   | Stream from an XML.
 | java.nio.channels.ReadableByteChannel   | System.IO.TextReader               | ReadableByteChannel or TextReader of an XML
 | A Jaxb Object                           | -         | Object which can be transformed to XML by javax.xml.bind.JAXB.marshal(...)
