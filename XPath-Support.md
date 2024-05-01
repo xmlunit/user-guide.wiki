@@ -336,3 +336,31 @@ assertThat(xml)
         .isEqualTo("id1");
 
 ```
+
+## Extension Functions
+
+Some XPath implementations allow the use of extension functions to add
+new functions that can be used in XPath expressions. These functions
+can invoke user provided code.
+
+### XMLUnit for Java
+
+JAXP's `XPathFactory` by default allows the execution of extension
+functions and so did the default `XPath` used internally prior to
+XMLUnit for Java 2.10.0. Starting with 2.10.0 the default has been
+changed to disable extension functions - at least when using Java 18
+or later.
+
+This means if you want to protect yourself against extension functions
+and you use a version of XMLUnit prior to 2.10.0 you have to
+explicitly set an `XPathFactory` that is configured properly. Likewise
+if you rely on extension functions you must provide an explicit
+`XPathFactory` when using XMLUnit 2.10.0 or later.
+
+Please see [JAXP Security
+Guide](https://docs.oracle.com/en/java/javase/21/security/java-api-xml-processing-jaxp-security-guide.html#GUID-E345AA09-801E-4B95-B83D-7F0C452538AA)
+for details.
+
+Prior to Java 18 there is no way to configure properties for an
+`XPathFactory` instance, here you may need to set global system
+properties or enable the secure processing feature on the factory.

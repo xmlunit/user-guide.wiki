@@ -71,7 +71,7 @@ External Entity
 Processing](https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Processing) -
 XXE for short.
 
-## XMLUnit for Java
+### XMLUnit for Java
 
 The default `Transformer` used internally has not been configured to
 prevent XXE as Java's default is not safe. Starting with XMLUnit for
@@ -84,8 +84,41 @@ version of XMLUnit prior to 2.6.0 you have to explicitly set a
 on DTD loading or expansion of external entities you must provide an
 explicit `TransformerFactory` when using XMLUnit 2.6.0 or later.
 
-## XMLUnit.NET
+### XMLUnit.NET
 
 According to [OWASP's XXE Prevention Cheat
 Cheet](https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Prevention_Cheat_Sheet#.NET)
 the transformation's default settings should be safe.
+
+## Extension Functions
+
+[Extension
+functions](https://www.w3.org/TR/xslt20/#extension-functions) are a
+way to add new functions to the XPath expressions that can be used in
+XSLT. These functions can invoke user provided code while executing
+a transformation.
+
+If you are running transformations using untrusted stylesheets
+extension functions defined within could be executed - with sone XSLT
+processors it is even possible to define the functions inline using a
+scripting language.
+
+### XMLUnit for Java
+
+JAXP's `TransformerFactory` by default allows the execution of
+extension functions and so did the default `Transformer` used
+internally prior to XMLUnit for Java 2.10.0 - this is tracked as
+[CVE-2024-31573](https://github.com/xmlunit/xmlunit/security/advisories/GHSA-chfm-68vv-pvw5). Starting
+with 2.10.0 the default has been changed to disable extension
+functions.
+
+This means if you want to protect yourself against extension functions
+and you use a version of XMLUnit prior to 2.10.0 you have to
+explicitly set a `TransformerFactory` that is configured
+properly. Likewise if you rely on extension functions you must provide
+an explicit `TransformerFactory` when using XMLUnit 2.10.0 or later.
+
+Please see [JAXP Security
+Guide](https://docs.oracle.com/en/java/javase/21/security/java-api-xml-processing-jaxp-security-guide.html#GUID-E345AA09-801E-4B95-B83D-7F0C452538AA)
+for details.
+
