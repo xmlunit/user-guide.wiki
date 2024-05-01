@@ -15,8 +15,10 @@
   * [XXE Prevention](Validating-XML#xxe-prevention)
 * Utilities
   * [XPath Support](XPath-Support)
+    * [Extension Functions](XPath-Support#extension-functions)
   * [XSLT Support](XSLT-Support)
     * [XXE Prevention](XSLT-Support#xxe-prevention)
+    * [Extension Functions](XSLT-Support#extension-functions)
   * [Placeholders](Placeholders)
 * [Migrating from XMLUnit 1.x to 2.x](Migrating-from-XMLUnit-1.x-to-2.x)
 * Known Issues
