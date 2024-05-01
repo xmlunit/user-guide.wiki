@@ -364,3 +364,7 @@ for details.
 Prior to Java 18 there is no way to configure properties for an
 `XPathFactory` instance, here you may need to set global system
 properties or enable the secure processing feature on the factory.
+
+### XMLUnit.NET
+
+´XPathNavigator` doesn't support extension functions at all.
