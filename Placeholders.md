@@ -61,4 +61,10 @@ or
 </message>
 ```
 
-Currently, only ${xmlunit.ignore} is implemented, and it is applicable to text nodes and attribute values only. Refer to the [unit tests](https://github.com/xmlunit/xmlunit/blob/master/xmlunit-placeholders/src/test/java/org/xmlunit/placeholder/PlaceholderDifferenceEvaluatorTest.java) for more details.
+Currently, only the following patterns are implemented:
+* ${xmlunit.ignore}
+* ${xmlunit.isNumber}
+* ${xmlunit.matchesRegex()} with regex parameter
+* ${xmlunit.isDateTime()} with optional format parameter
+
+They are applicable to text nodes and attribute values only. Refer to the [unit tests](https://github.com/xmlunit/xmlunit/blob/master/xmlunit-placeholders/src/test/java/org/xmlunit/placeholder/PlaceholderDifferenceEvaluatorTest.java) for more details.
