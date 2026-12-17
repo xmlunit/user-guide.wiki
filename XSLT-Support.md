@@ -71,6 +71,11 @@ External Entity
 Processing](https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Processing) -
 XXE for short.
 
+XMLUnit assumes it is only ever used on trusted inputs, so it allows all
+XXE protection mechanisms to be turned off. Most of the time it strives to provide
+secure defaults, but in the end it is the responsibility of the code using XMLUnit
+to ensure things are configured securely.
+
 ### XMLUnit for Java
 
 The default `Transformer` used internally has not been configured to
@@ -103,10 +108,15 @@ extension functions defined within could be executed - with sone XSLT
 processors it is even possible to define the functions inline using a
 scripting language.
 
+XMLUnit assumes it is only ever used on trusted inputs, so it allows all
+extension functions to be turned on. Most of the time it strives to provide
+secure defaults, but in the end it is the responsibility of the code using XMLUnit
+to ensure things are configured securely.
+
 ### XMLUnit for Java
 
-JAXP's `TransformerFactory` by default allows the execution of
-extension functions and so did the default `Transformer` used
+JAXP's `TransformerFactory` by default allowed the execution of
+extension functions on Java versions prior to Java 24 - and so did the default `Transformer` used
 internally prior to XMLUnit for Java 2.10.0 - this is tracked as
 [CVE-2024-31573](https://github.com/xmlunit/xmlunit/security/advisories/GHSA-chfm-68vv-pvw5). Starting
 with 2.10.0 the default has been changed to disable extension
@@ -121,6 +131,12 @@ an explicit `TransformerFactory` when using XMLUnit 2.10.0 or later.
 Please see [JAXP Security
 Guide](https://docs.oracle.com/en/java/javase/21/security/java-api-xml-processing-jaxp-security-guide.html#GUID-E345AA09-801E-4B95-B83D-7F0C452538AA)
 for details.
+
+Please note the way extensions functions can be disabled depend on transformer
+being used - and on the version of Java when using the JDK's default transformer.
+It is possible the transformer allows the use of extension functions even if you tell
+the `TransformerFactory` to disable them. You better very this yourself. Enabling secure
+processing on the `TranformerFactory` may be your only option then.
 
 ### XMLUnit.NET
 
