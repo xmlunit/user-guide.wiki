@@ -158,7 +158,7 @@ XXE protection mechanisms to be turned off. Most of the times it strives to prov
 secure defaults, but in the end it is the responsibility of the code using XMLUnit
 to ensure things are configured securely.
 
-h## XMLUnit for Java
+## XMLUnit for Java
 
 Even after the changes in
 [2.6.0](Providing-Input-to-XMLUnit#xxe-prevention) the default
