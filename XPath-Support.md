@@ -343,10 +343,15 @@ Some XPath implementations allow the use of extension functions to add
 new functions that can be used in XPath expressions. These functions
 can invoke user provided code.
 
+XMLUnit assumes it is only ever used on trusted inputs, so it allows all
+extension functions to be enabled. Most of the time it strives to provide
+secure defaults, but in the end it is the responsibility of the code using XMLUnit
+to ensure things are configured securely.
+
 ### XMLUnit for Java
 
 JAXP's `XPathFactory` by default allows the execution of extension
-functions and so did the default `XPath` used internally prior to
+functions (at least prior to Java 24) and so did the default `XPath` used internally prior to
 XMLUnit for Java 2.10.0. Starting with 2.10.0 the default has been
 changed to disable extension functions - at least when using Java 18
 or later.
