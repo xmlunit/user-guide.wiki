@@ -153,7 +153,12 @@ External Entity
 Processing](https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Processing) -
 XXE for short.
 
-## XMLUnit for Java
+XMLUnit assumes it is only ever used on trusted inputs, so it allows all
+XXE protection mechanisms to be turned off. Most of the times it strives to provide
+secure defaults, but in the end it is the responsibility of the code using XMLUnit
+to ensure things are configured securely.
+
+h## XMLUnit for Java
 
 Even after the changes in
 [2.6.0](Providing-Input-to-XMLUnit#xxe-prevention) the default
