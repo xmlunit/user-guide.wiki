@@ -302,9 +302,11 @@ Starting with XMLUnit.NET 2.10.0 new sources `XmlWhitespaceStrippedSource`, `Xml
 and `XmlElementContentWhitespaceStrippedSource` have been added that only act on whitespace by XML's definition.
 
 This means Java's `WhitespaceStrippedSource` acts more like .NET's `XmlWhitespaceStrippedSource` than `WhitespaceStrippedSource` -
-and the same is true for the other sources. "Fixing" the original .NET sources would have broken too many existing
+and the same is true for `ElementContentWhitespaceStrippedSource`. "Fixing" the original .NET sources would have broken too many existing
 tests, so new types have been added.
 
+Later we realized XMLUnit for Java's `WhitespaceNormalizedSource` was using Unicode's understanding of whitespace when replacing whitespace characters with SPACEs - so XMLUnit for Java 2.14.1 adds `XmlWhitespaceNormalizedSource` for the case where you only want to "normalize" what XML considers whitespace.
+
 Java 11 introduces a new `strip` method to the `String` class that acts like .NET's `Trim` and could be used to implement `Source`
-types that act like .NET's `WhitespaceStrippedSource`, `WhitespaceNormalizedSource`, and `ElementContentWhitespaceStrippedSource`
+types that act like .NET's `WhitespaceStrippedSource`, `and `ElementContentWhitespaceStrippedSource`
 respectively.
