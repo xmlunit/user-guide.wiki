@@ -19,7 +19,7 @@ At the time of this writing there is no XML-Serialization based
 equivalent of `JAXBSource` for .NET.
 
 In order to make it easier to create instances of `Source` or
-`ISource` there
+`ISource` there is
 [a builder, that provides a fluent API](#inputbuilder).
 
 ## CommentLessSource
@@ -30,7 +30,7 @@ removed.
 
 Use this wrapper if you want XMLUnit to ignore comments.
 
-This is class is used under the covers if you tell `DiffBuilder` to
+This class is used under the covers if you tell `DiffBuilder` to
 ignore comments.
 
 ## WhitespaceStrippedSource
@@ -109,7 +109,7 @@ it in a `WhitespaceStrippedSource` - or by using an additional
 
 ## WhitespaceNormalizedSource
 
-When using XMLUnit.NET of version 2.10.0 or later, you may want to use
+When using XMLUnit.NET of version 2.10.0/XMLUnit for Java 2.14.1 or later, you may want to use
 `XmlWhitespaceNormalizedSource` instead - see [below](#whitespace-in-xml-and-unicode).
 
 `WhitespaceNormalizedSource` is a decorator of a different source that
@@ -235,11 +235,10 @@ This generic method creates a Builder instance depending of the type of the give
 | java.net.URI                            | System.Uri                         | URI to an XML
 | java.io.InputStream                     | System.IO.Stream                   | Stream from an XML.
 | java.nio.channels.ReadableByteChannel   | System.IO.TextReader               | ReadableByteChannel or TextReader of an XML
-| A Jaxb Object                           | -         | Object which can be transformed to XML by javax.xml.bind.JAXB.marshal(...)
+| A Jaxb Object                           | -                                  | Object which can be transformed to XML by javax.xml.bind.JAXB.marshal(...)
 
 This method simplifies the API of [`DiffBuilder`](DiffBuilder) and [`CompareMatcher`](CompareMatcher)
 which can accept nearly any Object as input to generate a valid Source.
-
 
 # XXE Prevention
 
@@ -255,7 +254,7 @@ to ensure things are configured securely.
 
 ## XMLUnit for Java
 
-When passing input to XMLUnit the input is tranformed to a DOM
+When passing input to XMLUnit the input is transformed to a DOM
 document with the help of a `DocumentBuilder` most of the time.  Prior
 to XMLUnit for Java 2.6.0 the `DocumentBuilder` used by default was
 not configured to prevent XXE as Java's defaults are
